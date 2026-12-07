@@ -1,0 +1,12 @@
+# set max_weight_ps_point 400  # number of PS to estimate the maximum for each event
+    # set Nevents_for_max_weight 200 # number of events for the estimate of the max. weight
+decay w+ > all all
+decay w- > all all
+decay z > all all
+decay taup > z mu-
+decay taup~ > z mu+
+decay taup > h mu-
+decay taup~ > h mu+
+decay nup~ > w- mu+
+decay nup > w+ mu-
+launch

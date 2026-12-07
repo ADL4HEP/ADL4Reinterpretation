@@ -1,0 +1,34 @@
+! ATLAS-like shower (2026-11-28): reproduce ATLAS DSID 100031 Pythia8 setup = Pythia defaults + A14 NNPDF2.3LO,
+! MPI on, pi0 decayed, ParticleDecays:limitTau0 on. MG5's MC@NLO-matching block is intentionally NOT used
+! (ATLAS showered with Pythia8_MadGraph.py, no pTmaxMatch/globalRecoil). EvtGen not reproduced.
+Main:numberOfEvents = 100000
+Main:spareMode1 = NEVT_PLACEHOLDER
+Main:spareWord1 = average
+Main:timesAllowErrors = 10001
+Init:showChangedSettings = on
+Init:showChangedParticleData = off
+Next:numberShowEvent = 0
+Stat:showProcessLevel = on
+Stat:showErrors = on
+Beams:frameType = 4
+Beams:LHEF = events.lhe
+Tune:ee = 7
+Tune:pp = 21
+ParticleDecays:limitTau0 = on
+JetMatching:doFxFx = off
+1:m0 = 0.33                    ! down mass
+2:m0 = 0.33                    ! up mass
+3:m0 = 0.5                    ! strange mass
+4:m0 = 1.5                    ! charm mass
+5:m0 = 4.8                    ! bottom mass
+6:m0 = 172.76                      ! top mass
+11:m0 = 0.000510999                   ! electron mass
+13:m0 = 0.105658                  ! muon mass
+15:m0 = 1.77682                 ! tauon mass
+23:m0 = 91.1876                     ! Z mass
+24:m0 = 79.83161                     ! W mass
+25:m0 = 125.1                   ! Higgs mass
+6:mWidth = 1.42                 ! top width
+23:mWidth = 2.416404                ! Z width
+24:mWidth = 2.003506                ! W width
+25:mWidth = 0.00417              ! Higgs width

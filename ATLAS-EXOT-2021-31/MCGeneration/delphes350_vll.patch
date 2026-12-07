@@ -1,0 +1,246 @@
+diff -ruN a/modules/Isolation.cc b/modules/Isolation.cc
+--- a/modules/Isolation.cc	2026-12-07 12:25:45.031258040 +0100
++++ b/modules/Isolation.cc	2026-12-07 12:25:45.043258233 +0100
+@@ -110,6 +110,7 @@
+ 
+   fDeltaRMin = GetDouble("DeltaRMin", 0.01);
+   fUseMiniCone = GetBool("UseMiniCone", false);
++  fVarConePtScale = GetDouble("VarConePtScale", 0.0); // 2026-11-29: variable cone (ATLAS ptvarcone-like); 0 = fixed cone
+ 
+   fClassifier->fPTMin = GetDouble("PTMin", 0.5);
+ 
+@@ -172,6 +173,8 @@
+   {
+     const TLorentzVector &candidateMomentum = candidate->Momentum;
+     eta = TMath::Abs(candidateMomentum.Eta());
++    // 2026-11-29: variable cone size, R = min(DeltaRMax, VarConePtScale / pT) if VarConePtScale > 0
++    const Double_t rCone = (fVarConePtScale > 0.0) ? TMath::Min(fDeltaRMax, fVarConePtScale / candidateMomentum.Pt()) : fDeltaRMax;
+ 
+     // find rho
+     rho = 0.0;
+@@ -201,11 +204,11 @@
+ 
+       if(fUseMiniCone)
+       {
+-        pass = candidateMomentum.DeltaR(isolationMomentum) <= fDeltaRMax && candidateMomentum.DeltaR(isolationMomentum) > fDeltaRMin;
++        pass = candidateMomentum.DeltaR(isolationMomentum) <= rCone && candidateMomentum.DeltaR(isolationMomentum) > fDeltaRMin;
+       }
+       else
+       {
+-        pass = candidateMomentum.DeltaR(isolationMomentum) <= fDeltaRMax && candidate->GetUniqueID() != isolation->GetUniqueID();
++        pass = candidateMomentum.DeltaR(isolationMomentum) <= rCone && candidate->GetUniqueID() != isolation->GetUniqueID();
+       }
+ 
+       if(pass)
+@@ -246,7 +249,7 @@
+ 
+     // correct sum for pile-up contamination
+     sumDBeta = sumChargedNoPU + TMath::Max(sumNeutral - 0.5 * sumChargedPU, 0.0);
+-    sumRhoCorr = sumChargedNoPU + TMath::Max(sumNeutral - TMath::Max(rho, 0.0) * fDeltaRMax * fDeltaRMax * TMath::Pi(), 0.0);
++    sumRhoCorr = sumChargedNoPU + TMath::Max(sumNeutral - TMath::Max(rho, 0.0) * rCone * rCone * TMath::Pi(), 0.0);
+     ratioDBeta = sumDBeta / candidateMomentum.Pt();
+     ratioRhoCorr = sumRhoCorr / candidateMomentum.Pt();
+ 
+diff -ruN a/modules/Isolation.h b/modules/Isolation.h
+--- a/modules/Isolation.h	2026-12-07 12:25:45.034258088 +0100
++++ b/modules/Isolation.h	2026-12-07 12:25:45.051258362 +0100
+@@ -62,6 +62,8 @@
+ 
+   Bool_t fUseMiniCone;
+ 
++  Double_t fVarConePtScale; // 2026-11-29: if > 0, cone = min(DeltaRMax, VarConePtScale/pT) [GeV]
++
+   IsolationClassifier *fClassifier; //!
+ 
+   ExRootFilter *fFilter;
+diff -ruN a/modules/JetFlavorAssociation.cc b/modules/JetFlavorAssociation.cc
+--- a/modules/JetFlavorAssociation.cc	2026-12-07 12:25:45.036258121 +0100
++++ b/modules/JetFlavorAssociation.cc	2026-12-07 12:25:45.057258459 +0100
+@@ -75,7 +75,13 @@
+ 
+   pdgCode = TMath::Abs(parton->PID);
+ 
+-  if(parton->Status == -1) return -1;
++  // ATLAS-like flavour labelling: use ONE generation of partons, the shower
++  // partons (Pythia8 status 51-69), not the whole history. Delphes' original
++  // "everything except -1" lets the hard-process copy, its intermediate copies
++  // and the final ones each label a jet, which over-assigns b by ~12%.
++  // NOTE: this window EXCLUDES MPI partons (31-39). That is untested against a
++  // sample with the underlying event on -- re-check once ue_enabled = T.
++  if(parton->Status < 51 || parton->Status > 69) return -1;
+   if(pdgCode != 21 && pdgCode > 5) return -1; // not a parton, skip
+   if(parton->Status == 3 || parton->Status == 2) return 0; // if status 3 return
+ 
+diff -ruN a/modules/ModulesLinkDef.h b/modules/ModulesLinkDef.h
+--- a/modules/ModulesLinkDef.h	2026-12-07 12:25:45.038258153 +0100
++++ b/modules/ModulesLinkDef.h	2026-12-07 12:25:45.064258572 +0100
+@@ -50,6 +50,7 @@
+ #include "modules/UniqueObjectFinder.h"
+ #include "modules/TrackCountingBTagging.h"
+ #include "modules/BTagging.h"
++#include "modules/PseudoContinuousBTagging.h"
+ #include "modules/TauTagging.h"
+ #include "modules/TrackCountingTauTagging.h"
+ #include "modules/TreeWriter.h"
+@@ -110,6 +111,7 @@
+ #pragma link C++ class UniqueObjectFinder+;
+ #pragma link C++ class TrackCountingBTagging+;
+ #pragma link C++ class BTagging+;
++#pragma link C++ class PseudoContinuousBTagging+;
+ #pragma link C++ class TauTagging+;
+ #pragma link C++ class TrackCountingTauTagging+;
+ #pragma link C++ class TreeWriter+;
+diff -ruN a/modules/PseudoContinuousBTagging.cc b/modules/PseudoContinuousBTagging.cc
+--- a/modules/PseudoContinuousBTagging.cc	1970-01-01 01:00:00.000000000 +0100
++++ b/modules/PseudoContinuousBTagging.cc	2026-12-07 12:25:45.113259362 +0100
+@@ -0,0 +1,100 @@
++#include "modules/PseudoContinuousBTagging.h"
++
++#include "classes/DelphesClasses.h"
++#include "classes/DelphesFactory.h"
++#include "classes/DelphesFormula.h"
++
++#include "TObjArray.h"
++#include "TRandom3.h"
++#include "TLorentzVector.h"
++
++#include <algorithm>
++#include <stdexcept>
++
++using namespace std;
++
++PseudoContinuousBTagging::PseudoContinuousBTagging() :
++  fItJetInputArray(0), fJetInputArray(0)
++{
++}
++
++PseudoContinuousBTagging::~PseudoContinuousBTagging()
++{
++}
++
++void PseudoContinuousBTagging::Init()
++{
++  ExRootConfParam param;
++  DelphesFormula *formula;
++  Int_t i, size, flavour, wp;
++
++  // entries are triplets:  add EfficiencyFormula {flavour} {WP} {formula}
++  param = GetParam("EfficiencyFormula");
++  size = param.GetSize();
++  if(size % 3 != 0)
++  {
++    throw runtime_error("PseudoContinuousBTagging: EfficiencyFormula needs {flavour} {WP} {formula} triplets");
++  }
++
++  fEfficiencyMap.clear();
++  for(i = 0; i < size / 3; ++i)
++  {
++    flavour = param[i * 3].GetInt();
++    wp      = param[i * 3 + 1].GetInt();
++    formula = new DelphesFormula;
++    formula->Compile(param[i * 3 + 2].GetString());
++    fEfficiencyMap[flavour].push_back(make_pair(wp, formula));
++  }
++
++  // sort each flavour loosest -> tightest (85, 77, 70, 60) so nesting is guaranteed
++  map<Int_t, vector<pair<Int_t, DelphesFormula *> > >::iterator it;
++  for(it = fEfficiencyMap.begin(); it != fEfficiencyMap.end(); ++it)
++  {
++    sort(it->second.begin(), it->second.end(),
++         [](const pair<Int_t, DelphesFormula *> &a, const pair<Int_t, DelphesFormula *> &b)
++         { return a.first > b.first; });
++  }
++
++  if(fEfficiencyMap.find(0) == fEfficiencyMap.end())
++  {
++    throw runtime_error("PseudoContinuousBTagging: a default flavour {0} block is required");
++  }
++
++  fJetInputArray = ImportArray(GetString("JetInputArray", "JetEnergyScale/jets"));
++  fItJetInputArray = fJetInputArray->MakeIterator();
++}
++
++void PseudoContinuousBTagging::Process()
++{
++  Candidate *jet;
++  Double_t pt, eta, phi, e, u;
++  Int_t bin;
++  map<Int_t, vector<pair<Int_t, DelphesFormula *> > >::iterator itMap;
++
++  fItJetInputArray->Reset();
++  while((jet = static_cast<Candidate *>(fItJetInputArray->Next())))
++  {
++    const TLorentzVector &p = jet->Momentum;
++    pt = p.Pt(); eta = p.Eta(); phi = p.Phi(); e = p.E();
++
++    itMap = fEfficiencyMap.find(jet->Flavor);
++    if(itMap == fEfficiencyMap.end()) itMap = fEfficiencyMap.find(0);
++
++    // ONE random number, shared across all working points -> nested by construction
++    u = gRandom->Uniform();
++
++    bin = 1;
++    for(size_t k = 0; k < itMap->second.size(); ++k)
++    {
++      if(u <= itMap->second[k].second->Eval(pt, eta, phi, e)) ++bin;
++      else break;   // efficiencies are monotonic; once it fails it fails for all tighter WPs
++    }
++
++    jet->BTag = bin;   // 1..5
++  }
++}
++
++void PseudoContinuousBTagging::Finish()
++{
++  if(fItJetInputArray) delete fItJetInputArray;
++}
+diff -ruN a/modules/PseudoContinuousBTagging.h b/modules/PseudoContinuousBTagging.h
+--- a/modules/PseudoContinuousBTagging.h	1970-01-01 01:00:00.000000000 +0100
++++ b/modules/PseudoContinuousBTagging.h	2026-12-07 12:25:45.121259491 +0100
+@@ -0,0 +1,46 @@
++#ifndef PseudoContinuousBTagging_h
++#define PseudoContinuousBTagging_h
++
++/** \class PseudoContinuousBTagging
++ *
++ *  Emulates ATLAS pseudo-continuous b-tagging (PCBT).
++ *
++ *  Unlike stacking several BTagging modules, ONE uniform random number is
++ *  drawn per jet and compared against every working-point efficiency.  Because
++ *  eps(60) < eps(70) < eps(77) < eps(85), the working points come out correctly
++ *  nested: a jet tagged at 60% is necessarily tagged at 85%.
++ *
++ *  Writes the PCBT bin into Candidate::BTag:
++ *      bin = 1 + #{WP passed}   ->   1 (untagged) .. 5 (tightest)
++ *
++ *  so that   sum_jets BTag  ==  nJets + n85 + n77 + n70 + n60  ==  sumPsbtag
++ */
++
++#include "classes/DelphesModule.h"
++#include <map>
++#include <vector>
++
++class TObjArray;
++class DelphesFormula;
++
++class PseudoContinuousBTagging: public DelphesModule
++{
++public:
++  PseudoContinuousBTagging();
++  ~PseudoContinuousBTagging();
++
++  void Init();
++  void Process();
++  void Finish();
++
++private:
++  // flavour -> list of (working point, formula), kept loosest-first
++  std::map<Int_t, std::vector<std::pair<Int_t, DelphesFormula *> > > fEfficiencyMap;
++
++  TIterator *fItJetInputArray;
++  const TObjArray *fJetInputArray;
++
++  ClassDef(PseudoContinuousBTagging, 1)
++};
++
++#endif
