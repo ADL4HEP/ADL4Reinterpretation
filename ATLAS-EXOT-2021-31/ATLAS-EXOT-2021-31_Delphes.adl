@@ -1,0 +1,217 @@
+#info analysis
+#  experiment ATLAS
+#  title "Search for vector-like leptons coupling to first- and second-generation Standard Model leptons in pp collisions at sqrt(s) = 13 TeV with the ATLAS detector"
+#  id ATLAS-EXOT-2021-31
+#  publication JHEP 05 (2025) 075
+#  sqrtS 13.0
+#  lumi 140
+#  arXiv 2411.07143
+#  hepdata https://www.hepdata.net/record/ins2847252
+#  doi https://doi.org/10.1007/JHEP05(2025)075
+
+#info adl
+#  inputformat Delphes
+#  authors Ahmetcan Sansar
+
+# ATLAS-EXOT-2021-31 (vector-like leptons, 140 fb-1), VLL_mu signal regions: 2LOS, 3L, 4L (mu channel)
+# Delphes 3.5.0 (ATLAS card + PseudoContinuousBTagging, paper isolation, Tight electron ID) + CutLang.
+#
+# Requirements (see VLL_CutLang_Delphes_update/README.md):
+#   - Delphes with the PseudoContinuousBTagging module and the card delphes_card_ATLAS_VLL.tcl:
+#     Jet.BTag = pseudo-continuous DL1r bin (1 = fails 85%, 2 = 85-77%, 3 = 77-70%, 4 = 70-60%, 5 = passes 60%).
+#   - CutLang with the nHiggsRec / nWZhad functions (analysis_core/VLLBosonCounting.h) and ONNX support.
+#   - The ATLAS networks model_1.onnx (2LOS) and model_1_3l.onnx (3L) from the HEPData record of the paper.
+#     CLA.sh runs from a temporary directory, so give their ABSOLUTE location by replacing ONNX_DIR, e.g.
+#       sed -i "s|ONNX_DIR|/full/path/to/onnx_dir|" ATLAS-EXOT-2021-31_Delphes.adl
+# NN inputs: [nHiggs, nWZhad, sumPsbtag, met_met (MeV), nJets_OR]; scalers from the ONNX metadata.
+# Not emulated: non-prompt-lepton BDT working points on the 3L same-sign leptons.
+#
+# Set xsec to the cross-section [pb] of your signal point and the denominator of norm to the number of generated events.
+
+# Cross-section x luminosity / number of generated events.
+# VLLmu doublet 600 GeV: 0.01508292 pb.  VLLmu singlet 200 GeV (no lepton filter): 0.1033 pb.
+define xsec : 0.01508292
+define norm : xsec * 140068.94 / 100000
+
+# ---------------------------------------------------------------- objects
+object eles
+  take ELE
+  select Pt(ELE) > 20
+  select absEta(ELE) < 2.47
+  reject absEta(ELE) [] 1.37 1.52
+
+object muos
+  take MUO
+  select Pt(MUO) > 20
+  select absEta(MUO) < 2.5
+
+object leps : Union(eles, muos)
+
+object eles10
+  take ELE
+  select Pt(ELE) > 10
+  select absEta(ELE) < 2.47
+  reject absEta(ELE) [] 1.37 1.52
+
+object muos10
+  take MUO
+  select Pt(MUO) > 10
+  select absEta(MUO) < 2.5
+
+object leps10 : Union(eles10, muos10)
+
+object jets
+  take JET
+  select Pt(JET) > 25
+  select absEta(JET) < 2.5
+
+# b-tag working points (nested bins: passing a WP = bin >= threshold)
+object bjets85
+  take jets
+  select JetBTag(jets) >= 2
+object bjets77
+  take jets
+  select JetBTag(jets) >= 3
+object bjets70
+  take jets
+  select JetBTag(jets) >= 4
+object bjets60
+  take jets
+  select JetBTag(jets) >= 5
+
+# ---------------------------------------------------------------- NN inputs and networks
+# sumPsbtag = sum of jet b-tag bins = nJets + n85 + n77 + n70 + n60
+define sumPCB : Size(jets) + Size(bjets85) + Size(bjets77) + Size(bjets70) + Size(bjets60)
+define nHiggsR : nHiggsRec(jets)
+define nWZhadR : nWZhad(jets)
+define HTlepMET : fHT(leps) + MET
+define HTlepMET10 : fHT(leps10) + MET
+
+# (the 1* is needed: CutLang rejects a bare node variable as the first list element)
+define NNVars = { 1*nHiggsR 1*nWZhadR 1*sumPCB MET*1000 Size(jets) }
+
+# 2LOS: model_1.onnx, classes 0 llHH, 1 llHV, 2 llVV, 3 lvHW, 4 lvWZ, 5 SM
+define NNMeans2L = { 0.24656532004168424 0.8824634025737053 6.94750321557375 184510.5319882511 3.5395228744681795 }
+define NNSigmas2L = { 0.4492274428190294 0.761419301298545 4.283467014806322 2591839.7554936763 1.378234893188419 }
+define llHH2L = OME("ONNX_DIR/model_1.onnx", NNVars, NNMeans2L, NNSigmas2L, 0)
+define llHV2L = OME("ONNX_DIR/model_1.onnx", NNVars, NNMeans2L, NNSigmas2L, 1)
+define llVV2L = OME("ONNX_DIR/model_1.onnx", NNVars, NNMeans2L, NNSigmas2L, 2)
+define lvHW2L = OME("ONNX_DIR/model_1.onnx", NNVars, NNMeans2L, NNSigmas2L, 3)
+define lvWZ2L = OME("ONNX_DIR/model_1.onnx", NNVars, NNMeans2L, NNSigmas2L, 4)
+define SM2L   = OME("ONNX_DIR/model_1.onnx", NNVars, NNMeans2L, NNSigmas2L, 5)
+define class2L = max(llHH2L, llHV2L, llVV2L, lvHW2L, lvWZ2L, SM2L)
+
+# 3L: model_1_3l.onnx, classes 0 llHH+HW, 1 llHV+VV, 2 lvHV, 3 background-like
+define NNMeans3L = { 0.12247083911340856 0.5864338726829691 4.632957314435163 204923.411527178 2.6174411269681332 }
+define NNSigmas3L = { 0.32863878816453784 0.6553854493344324 3.663160205059792 17502310.91589297 1.4045811763843763 }
+define HHHW3L = OME("ONNX_DIR/model_1_3l.onnx", NNVars, NNMeans3L, NNSigmas3L, 0)
+define REST3L = OME("ONNX_DIR/model_1_3l.onnx", NNVars, NNMeans3L, NNSigmas3L, 1)
+define lvHW3L = OME("ONNX_DIR/model_1_3l.onnx", NNVars, NNMeans3L, NNSigmas3L, 2)
+define Bkg3L  = OME("ONNX_DIR/model_1_3l.onnx", NNVars, NNMeans3L, NNSigmas3L, 3)
+define class3L = max(HHHW3L, REST3L, lvHW3L, Bkg3L)
+
+# ---------------------------------------------------------------- 3L / 4L lepton variables
+define q3L : q(leps10[0]) + q(leps10[1]) + q(leps10[2])
+define q4L : sum(q(leps10))
+# Z candidates: OSSF pairs with |m - 91.2| < 10 GeV (missing indices give m = 0 and do not count).
+# ATLAS nZee + nZmm uses each lepton at most once: nZ = 0 <=> no Z pair; nZ = 2 <=> two disjoint Z pairs.
+define zmm01 : DELTA(q(muos10[0]) + q(muos10[1])) * HSTEP(10 - abs(m(muos10[0] muos10[1]) - 91.2))
+define zmm02 : DELTA(q(muos10[0]) + q(muos10[2])) * HSTEP(10 - abs(m(muos10[0] muos10[2]) - 91.2))
+define zmm03 : DELTA(q(muos10[0]) + q(muos10[3])) * HSTEP(10 - abs(m(muos10[0] muos10[3]) - 91.2))
+define zmm12 : DELTA(q(muos10[1]) + q(muos10[2])) * HSTEP(10 - abs(m(muos10[1] muos10[2]) - 91.2))
+define zmm13 : DELTA(q(muos10[1]) + q(muos10[3])) * HSTEP(10 - abs(m(muos10[1] muos10[3]) - 91.2))
+define zmm23 : DELTA(q(muos10[2]) + q(muos10[3])) * HSTEP(10 - abs(m(muos10[2] muos10[3]) - 91.2))
+define zee01 : DELTA(q(eles10[0]) + q(eles10[1])) * HSTEP(10 - abs(m(eles10[0] eles10[1]) - 91.2))
+define anyZ : zmm01 + zmm02 + zmm03 + zmm12 + zmm13 + zmm23 + zee01
+define twoZ : zmm01*zmm23 + zmm02*zmm13 + zmm03*zmm12 + zmm01*zee01
+
+# ================================================================ 2LOS (mu mu)
+region 2LOSpreselection
+  select ALL
+  weight xsecw norm
+  select Size(leps) == 2
+  select Size(leps10) == 2   # no third lepton with pT > 10 GeV
+  select Size(muos) == 2
+  select Size(jets) >= 2
+  select q(leps[0]) * q(leps[1]) < 0
+  select m(leps[0] leps[1]) > 15
+  select abs(m(leps[0] leps[1]) - 91.2) > 10
+  select dR(leps[0], leps[1]) > 1
+
+region 2LOSllHH
+  2LOSpreselection
+  select class2L == llHH2L
+  histo hHTlepMET, "HTlep+MET [GeV]", 10,0,2000, HTlepMET
+region 2LOSllHV
+  2LOSpreselection
+  select class2L == llHV2L
+  histo hHTlepMET, "HTlep+MET [GeV]", 10,0,2000, HTlepMET
+region 2LOSllVV
+  2LOSpreselection
+  select class2L == llVV2L
+  histo hHTlepMET, "HTlep+MET [GeV]", 10,0,2000, HTlepMET
+region 2LOSlvHW
+  2LOSpreselection
+  select class2L == lvHW2L
+  histo hHTlepMET, "HTlep+MET [GeV]", 10,0,2000, HTlepMET
+region 2LOSlvWZ
+  2LOSpreselection
+  select class2L == lvWZ2L
+  histo hHTlepMET, "HTlep+MET [GeV]", 10,0,2000, HTlepMET
+region 2LOSSM
+  2LOSpreselection
+  select class2L == SM2L
+
+# ================================================================ 3L (mu mu mu, e mu mu)
+region 3Lpreselection
+  select ALL
+  weight xsecw norm
+  select Size(leps10) == 3
+  select Size(muos10) >= 2
+  select abs(q3L) == 1
+  # the two same-sign leptons need pT > 20 GeV
+  select (q(leps10[0]) == -q3L) OR (Pt(leps10[0]) > 20)
+  select (q(leps10[1]) == -q3L) OR (Pt(leps10[1]) > 20)
+  select (q(leps10[2]) == -q3L) OR (Pt(leps10[2]) > 20)
+  select Size(jets) >= 1
+  # Z veto on every opposite-sign same-flavour pair
+  select NOT (q(leps10[0])*q(leps10[1]) < 0 AND abs(pdgID(leps10[0])) == abs(pdgID(leps10[1])) AND abs(m(leps10[0] leps10[1]) - 91.2) < 10)
+  select NOT (q(leps10[0])*q(leps10[2]) < 0 AND abs(pdgID(leps10[0])) == abs(pdgID(leps10[2])) AND abs(m(leps10[0] leps10[2]) - 91.2) < 10)
+  select NOT (q(leps10[1])*q(leps10[2]) < 0 AND abs(pdgID(leps10[1])) == abs(pdgID(leps10[2])) AND abs(m(leps10[1] leps10[2]) - 91.2) < 10)
+
+region 3LllHHHW
+  3Lpreselection
+  select class3L == HHHW3L
+  histo hHTlepMET, "HTlep+MET [GeV]", 10,0,2000, HTlepMET10
+region 3LllHVVV
+  3Lpreselection
+  select class3L == REST3L
+  histo hHTlepMET, "HTlep+MET [GeV]", 10,0,2000, HTlepMET10
+region 3LlvHV
+  3Lpreselection
+  select class3L == lvHW3L
+  histo hHTlepMET, "HTlep+MET [GeV]", 10,0,2000, HTlepMET10
+region 3LBkg
+  3Lpreselection
+  select class3L == Bkg3L
+
+# ================================================================ 4L (cut and count)
+# 1OSSF: 3mu1e, no Z candidate. 2OSSF: 4mu, or 2mu2e with the mu pair harder; >= 1 jet, not two disjoint Z candidates.
+region 4L1OSSF
+  select ALL
+  weight xsecw norm
+  select Size(leps10) == 4
+  select Size(muos10) == 3
+  select q4L == 0
+  select anyZ == 0
+  histo hHTlepMET, "HTlep+MET [GeV]", 10,0,2000, HTlepMET10
+
+region 4L2OSSF
+  select ALL
+  weight xsecw norm
+  select Size(leps10) == 4
+  select (Size(muos10) == 4) OR (Size(muos10) == 2 AND Pt(muos10[0]) + Pt(muos10[1]) > Pt(eles10[0]) + Pt(eles10[1]))
+  select q4L == 0
+  select Size(jets) >= 1
+  select twoZ == 0
+  histo hHTlepMET, "HTlep+MET [GeV]", 10,0,2000, HTlepMET10
