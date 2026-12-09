@@ -1,0 +1,211 @@
+  Parser: C++ (adl_to_json)
+  Loading: main:ATLAS-SUSY-2016-07/ATLAS-SUSY-2016-07_Delphes.adl
+    objects: ['s16jets20', 's16eleRaw', 's16muoRaw', 's16bJetsOR', 's16eleForJetOR', 's16jetsNoE', 's16baseEle', 's16baseMuo', 's16baseLeptons', 's16cleanJets', 's16sigJets', 's16fatJets']
+    defines: ['vht', 'vmetsig', 'vmeffincl', 'vmeff4', 'vmeff5', 'vmeff6', 'vdphiall', 'vetamax2', 'vetamin2', 'vetamax4', 'vetamin4', 'vetamax6', 'vetamin6', 'vaplan']
+    regions: ['s16Meff2j1200', 's16Meff2j1600', 's16Meff2j2000', 's16Meff2j2400', 's16Meff2j2800', 's16Meff2j3600', 's16Meff2j2100', 's16Meff3j1300', 's16Meff4j1000', 's16Meff4j1400', 's16Meff4j1800', 's16Meff4j2200', 's16Meff4j2600', 's16Meff4j3000', 's16Meff5j1700', 's16Meff5j1600', 's16Meff5j2000', 's16Meff5j2600', 's16Meff6j1200', 's16Meff6j1800', 's16Meff6j2200', 's16Meff6j2600', 's16Meff2jB1600', 's16Meff2jB2400']
+  Loading: main:ATLAS-SUSY-2018-09/ATLAS-SUSY-2018-09_Delphes.adl
+    objects: ['s1809jets20', 's1809eleRaw', 's1809muoRaw', 's1809bJetsOR', 's1809eleForJetOR', 's1809jetsNoE', 's1809baseEle', 's1809baseMuo', 's1809cleanJets', 's1809sigEle', 's1809sigLeptons', 's1809lep20', 's1809lepPos', 's1809lepNeg', 's1809elePos', 's1809eleNeg', 's1809bJets', 's1809jets25', 's1809jets40']
+    defines: ['vmeff']
+    regions: ['s1809Rpv2L', 's1809Rpc2L0b', 's1809Rpc2L1b', 's1809Rpc2L2b', 's1809Rpc3LSS1b']
+
+════════════════════════════════════════════════════════════════════════════
+  ATLAS-SUSY-2016-07_Delphes.adl  ↔  ATLAS-SUSY-2018-09_Delphes.adl
+  Overall: ⚠  OVERLAP
+════════════════════════════════════════════════════════════════════════════
+
+  Object Definitions
+────────────────────────────────────────────────────────────────────────────
+  s16jets20 (JET)  ↔  s1809jets20 (JET)  [STRUCT MATCH]  =  EQUAL
+  s16jets20 (JET)  ↔  s1809bJetsOR (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16jets20 (JET)  ↔  s1809jetsNoE (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16jets20 (JET)  ↔  s1809cleanJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16jets20 (JET)  ↔  s1809bJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16jets20 (JET)  ↔  s1809jets25 (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16jets20 (JET)  ↔  s1809jets40 (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16eleRaw (ELE)  ↔  s1809eleRaw (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16eleRaw (ELE)  ↔  s1809eleForJetOR (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16eleRaw (ELE)  ↔  s1809baseEle (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16eleRaw (ELE)  ↔  s1809sigEle (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16eleRaw (ELE)  ↔  s1809elePos (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16eleRaw (ELE)  ↔  s1809eleNeg (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16muoRaw (MUO)  ↔  s1809muoRaw (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16muoRaw (MUO)  ↔  s1809baseMuo (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16muoRaw (MUO)  ↔  s1809sigLeptons (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16muoRaw (MUO)  ↔  s1809lep20 (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16muoRaw (MUO)  ↔  s1809lepPos (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16muoRaw (MUO)  ↔  s1809lepNeg (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16bJetsOR (JET)  ↔  s1809jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s16bJetsOR (JET)  ↔  s1809bJetsOR (JET)  [STRUCT MATCH]  =  EQUAL
+  s16bJetsOR (JET)  ↔  s1809jetsNoE (JET)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16bJetsOR (JET)  ↔  s1809cleanJets (JET)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16bJetsOR (JET)  ↔  s1809bJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16bJetsOR (JET)  ↔  s1809jets25 (JET)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16bJetsOR (JET)  ↔  s1809jets40 (JET)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16eleForJetOR (ELE)  ↔  s1809eleRaw (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16eleForJetOR (ELE)  ↔  s1809eleForJetOR (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16eleForJetOR (ELE)  ↔  s1809baseEle (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16eleForJetOR (ELE)  ↔  s1809sigEle (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16eleForJetOR (ELE)  ↔  s1809elePos (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16eleForJetOR (ELE)  ↔  s1809eleNeg (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16jetsNoE (JET)  ↔  s1809jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s16jetsNoE (JET)  ↔  s1809bJetsOR (JET)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16jetsNoE (JET)  ↔  s1809jetsNoE (JET)  [STRUCT MATCH]  =  EQUAL
+  s16jetsNoE (JET)  ↔  s1809cleanJets (JET)  [STRUCT MATCH]  =  EQUAL
+  s16jetsNoE (JET)  ↔  s1809bJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16jetsNoE (JET)  ↔  s1809jets25 (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16jetsNoE (JET)  ↔  s1809jets40 (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16baseEle (ELE)  ↔  s1809eleRaw (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16baseEle (ELE)  ↔  s1809eleForJetOR (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16baseEle (ELE)  ↔  s1809baseEle (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16baseEle (ELE)  ↔  s1809sigEle (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16baseEle (ELE)  ↔  s1809elePos (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16baseEle (ELE)  ↔  s1809eleNeg (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16baseMuo (MUO)  ↔  s1809muoRaw (MUO)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16baseMuo (MUO)  ↔  s1809baseMuo (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16baseMuo (MUO)  ↔  s1809sigLeptons (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16baseMuo (MUO)  ↔  s1809lep20 (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16baseMuo (MUO)  ↔  s1809lepPos (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16baseMuo (MUO)  ↔  s1809lepNeg (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16baseLeptons (MUO)  ↔  s1809muoRaw (MUO)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16baseLeptons (MUO)  ↔  s1809baseMuo (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16baseLeptons (MUO)  ↔  s1809sigLeptons (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16baseLeptons (MUO)  ↔  s1809lep20 (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16baseLeptons (MUO)  ↔  s1809lepPos (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16baseLeptons (MUO)  ↔  s1809lepNeg (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16cleanJets (JET)  ↔  s1809jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s16cleanJets (JET)  ↔  s1809bJetsOR (JET)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16cleanJets (JET)  ↔  s1809jetsNoE (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s16cleanJets (JET)  ↔  s1809cleanJets (JET)  [STRUCT MATCH]  =  EQUAL
+  s16cleanJets (JET)  ↔  s1809bJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16cleanJets (JET)  ↔  s1809jets25 (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16cleanJets (JET)  ↔  s1809jets40 (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16sigJets (JET)  ↔  s1809jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s16sigJets (JET)  ↔  s1809bJetsOR (JET)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16sigJets (JET)  ↔  s1809jetsNoE (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s16sigJets (JET)  ↔  s1809cleanJets (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s16sigJets (JET)  ↔  s1809bJets (JET)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16sigJets (JET)  ↔  s1809jets25 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s16sigJets (JET)  ↔  s1809jets40 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+
+  Region Pairs
+────────────────────────────────────────────────────────────────────────────
+  s16Meff2j1200  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j1200  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j1200  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j1200  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j1200  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff2j1600  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j1600  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j1600  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j1600  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j1600  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff2j2000  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2000  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2000  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2000  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2000  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff2j2400  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2400  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2400  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2400  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2400  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff2j2800  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2800  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2800  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2800  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2800  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff2j3600  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j3600  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j3600  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j3600  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j3600  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff2j2100  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2100  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2100  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2100  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2j2100  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff3j1300  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff3j1300  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff3j1300  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff3j1300  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff3j1300  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff4j1000  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1000  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1000  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1000  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1000  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff4j1400  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1400  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1400  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1400  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1400  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff4j1800  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1800  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1800  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1800  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j1800  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff4j2200  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j2200  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j2200  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j2200  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j2200  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff4j2600  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j2600  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j2600  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j2600  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j2600  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff4j3000  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j3000  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j3000  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j3000  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff4j3000  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff5j1700  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j1700  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j1700  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j1700  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j1700  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff5j1600  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j1600  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j1600  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j1600  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j1600  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff5j2000  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j2000  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j2000  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j2000  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j2000  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff5j2600  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j2600  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j2600  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j2600  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff5j2600  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff6j1200  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j1200  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j1200  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j1200  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j1200  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff6j1800  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j1800  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j1800  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j1800  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j1800  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff6j2200  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j2200  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j2200  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j2200  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j2200  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff6j2600  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j2600  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j2600  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j2600  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff6j2600  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff2jB1600  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2jB1600  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2jB1600  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2jB1600  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2jB1600  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]
+  s16Meff2jB2400  ↔  s1809Rpv2L    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2jB2400  ↔  s1809Rpc2L0b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2jB2400  ↔  s1809Rpc2L1b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2jB2400  ↔  s1809Rpc2L2b    ⚠  OVERLAP    [JET, MET, MUO]
+  s16Meff2jB2400  ↔  s1809Rpc3LSS1b    ⚠  OVERLAP    [ELE, JET, MET, MUO]

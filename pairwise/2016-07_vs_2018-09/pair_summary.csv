@@ -1,0 +1,121 @@
+region_a,region_b,verdict_real,ell,n_a_Znunu,n_b_Znunu,n_ab_Znunu,kappa_Znunu,kappa_err_Znunu,n_a_mixture,n_b_mixture,n_ab_mixture,kappa_mixture,kappa_err_mixture,n_a_signal,n_b_signal,n_ab_signal,kappa_signal,kappa_err_signal,relation_mixture,relation_signal,count_corr_mixture
+s16Meff2j1200,s1809Rpc2L0b,OVERLAP,0.5096,2032,0,0,,,2631,1,0,0,0,395,3,0,0,0,no shared event,no shared event,0
+s16Meff2j1200,s1809Rpc2L1b,OVERLAP,0.5096,2032,0,0,,,2631,3,0,0,0,395,58,0,0,0,no shared event,no shared event,0
+s16Meff2j1200,s1809Rpc2L2b,OVERLAP,0.5096,2032,0,0,,,2631,7,0,0,0,395,98,0,0,0,no shared event,no shared event,0
+s16Meff2j1200,s1809Rpc3LSS1b,OVERLAP,0.5096,2032,0,0,,,2631,3,0,0,0,395,0,0,,,no shared event,empty,0
+s16Meff2j1200,s1809Rpv2L,OVERLAP,0.5096,2032,0,0,,,2631,0,0,,,395,20,0,0,0,empty,no shared event,
+s16Meff2j1600,s1809Rpc2L0b,OVERLAP,0.5096,2194,0,0,,,2740,1,0,0,0,204,3,0,0,0,no shared event,no shared event,0
+s16Meff2j1600,s1809Rpc2L1b,OVERLAP,0.5096,2194,0,0,,,2740,3,0,0,0,204,58,0,0,0,no shared event,no shared event,0
+s16Meff2j1600,s1809Rpc2L2b,OVERLAP,0.5096,2194,0,0,,,2740,7,0,0,0,204,98,0,0,0,no shared event,no shared event,0
+s16Meff2j1600,s1809Rpc3LSS1b,OVERLAP,0.5096,2194,0,0,,,2740,3,0,0,0,204,0,0,,,no shared event,empty,0
+s16Meff2j1600,s1809Rpv2L,OVERLAP,0.5096,2194,0,0,,,2740,0,0,,,204,20,0,0,0,empty,no shared event,
+s16Meff2j2000,s1809Rpc2L0b,OVERLAP,0.5096,1430,0,0,,,1767,1,0,0,0,142,3,0,0,0,no shared event,no shared event,0
+s16Meff2j2000,s1809Rpc2L1b,OVERLAP,0.5096,1430,0,0,,,1767,3,0,0,0,142,58,0,0,0,no shared event,no shared event,0
+s16Meff2j2000,s1809Rpc2L2b,OVERLAP,0.5096,1430,0,0,,,1767,7,0,0,0,142,98,0,0,0,no shared event,no shared event,0
+s16Meff2j2000,s1809Rpc3LSS1b,OVERLAP,0.5096,1430,0,0,,,1767,3,0,0,0,142,0,0,,,no shared event,empty,0
+s16Meff2j2000,s1809Rpv2L,OVERLAP,0.5096,1430,0,0,,,1767,0,0,,,142,20,0,0,0,empty,no shared event,
+s16Meff2j2100,s1809Rpc2L0b,OVERLAP,0.5096,8034,0,0,,,10146,1,0,0,0,138,3,0,0,0,no shared event,no shared event,0
+s16Meff2j2100,s1809Rpc2L1b,OVERLAP,0.5096,8034,0,0,,,10146,3,0,0,0,138,58,0,0,0,no shared event,no shared event,0
+s16Meff2j2100,s1809Rpc2L2b,OVERLAP,0.5096,8034,0,0,,,10146,7,0,0,0,138,98,0,0,0,no shared event,no shared event,0
+s16Meff2j2100,s1809Rpc3LSS1b,OVERLAP,0.5096,8034,0,0,,,10146,3,0,0,0,138,0,0,,,no shared event,empty,0
+s16Meff2j2100,s1809Rpv2L,OVERLAP,0.5096,8034,0,0,,,10146,0,0,,,138,20,0,0,0,empty,no shared event,
+s16Meff2j2400,s1809Rpc2L0b,OVERLAP,0.5096,1070,0,0,,,1310,1,0,0,0,122,3,0,0,0,no shared event,no shared event,0
+s16Meff2j2400,s1809Rpc2L1b,OVERLAP,0.5096,1070,0,0,,,1310,3,0,0,0,122,58,0,0,0,no shared event,no shared event,0
+s16Meff2j2400,s1809Rpc2L2b,OVERLAP,0.5096,1070,0,0,,,1310,7,0,0,0,122,98,0,0,0,no shared event,no shared event,0
+s16Meff2j2400,s1809Rpc3LSS1b,OVERLAP,0.5096,1070,0,0,,,1310,3,0,0,0,122,0,0,,,no shared event,empty,0
+s16Meff2j2400,s1809Rpv2L,OVERLAP,0.5096,1070,0,0,,,1310,0,0,,,122,20,0,0,0,empty,no shared event,
+s16Meff2j2800,s1809Rpc2L0b,OVERLAP,0.5096,638,0,0,,,750,1,0,0,0,92,3,0,0,0,no shared event,no shared event,0
+s16Meff2j2800,s1809Rpc2L1b,OVERLAP,0.5096,638,0,0,,,750,3,0,0,0,92,58,0,0,0,no shared event,no shared event,0
+s16Meff2j2800,s1809Rpc2L2b,OVERLAP,0.5096,638,0,0,,,750,7,0,0,0,92,98,0,0,0,no shared event,no shared event,0
+s16Meff2j2800,s1809Rpc3LSS1b,OVERLAP,0.5096,638,0,0,,,750,3,0,0,0,92,0,0,,,no shared event,empty,0
+s16Meff2j2800,s1809Rpv2L,OVERLAP,0.5096,638,0,0,,,750,0,0,,,92,20,0,0,0,empty,no shared event,
+s16Meff2j3600,s1809Rpc2L0b,OVERLAP,0.5096,164,0,0,,,193,1,0,0,0,68,3,0,0,0,no shared event,no shared event,0
+s16Meff2j3600,s1809Rpc2L1b,OVERLAP,0.5096,164,0,0,,,193,3,0,0,0,68,58,0,0,0,no shared event,no shared event,0
+s16Meff2j3600,s1809Rpc2L2b,OVERLAP,0.5096,164,0,0,,,193,7,0,0,0,68,98,0,0,0,no shared event,no shared event,0
+s16Meff2j3600,s1809Rpc3LSS1b,OVERLAP,0.5096,164,0,0,,,193,3,0,0,0,68,0,0,,,no shared event,empty,0
+s16Meff2j3600,s1809Rpv2L,OVERLAP,0.5096,164,0,0,,,193,0,0,,,68,20,0,0,0,empty,no shared event,
+s16Meff2jB1600,s1809Rpc2L0b,OVERLAP,0.5096,509,0,0,,,713,1,0,0,0,1,3,0,0,0,no shared event,no shared event,0
+s16Meff2jB1600,s1809Rpc2L1b,OVERLAP,0.5096,509,0,0,,,713,3,0,0,0,1,58,0,0,0,no shared event,no shared event,0
+s16Meff2jB1600,s1809Rpc2L2b,OVERLAP,0.5096,509,0,0,,,713,7,0,0,0,1,98,0,0,0,no shared event,no shared event,0
+s16Meff2jB1600,s1809Rpc3LSS1b,OVERLAP,0.5096,509,0,0,,,713,3,0,0,0,1,0,0,,,no shared event,empty,0
+s16Meff2jB1600,s1809Rpv2L,OVERLAP,0.5096,509,0,0,,,713,0,0,,,1,20,0,0,0,empty,no shared event,
+s16Meff2jB2400,s1809Rpc2L0b,OVERLAP,0.5096,240,0,0,,,313,1,0,0,0,1,3,0,0,0,no shared event,no shared event,0
+s16Meff2jB2400,s1809Rpc2L1b,OVERLAP,0.5096,240,0,0,,,313,3,0,0,0,1,58,0,0,0,no shared event,no shared event,0
+s16Meff2jB2400,s1809Rpc2L2b,OVERLAP,0.5096,240,0,0,,,313,7,0,0,0,1,98,0,0,0,no shared event,no shared event,0
+s16Meff2jB2400,s1809Rpc3LSS1b,OVERLAP,0.5096,240,0,0,,,313,3,0,0,0,1,0,0,,,no shared event,empty,0
+s16Meff2jB2400,s1809Rpv2L,OVERLAP,0.5096,240,0,0,,,313,0,0,,,1,20,0,0,0,empty,no shared event,
+s16Meff3j1300,s1809Rpc2L0b,OVERLAP,0.5096,5158,0,0,,,7020,1,0,0,0,482,3,0,0,0,no shared event,no shared event,0
+s16Meff3j1300,s1809Rpc2L1b,OVERLAP,0.5096,5158,0,0,,,7020,3,0,0,0,482,58,0,0,0,no shared event,no shared event,0
+s16Meff3j1300,s1809Rpc2L2b,OVERLAP,0.5096,5158,0,0,,,7020,7,0,0,0,482,98,0,0,0,no shared event,no shared event,0
+s16Meff3j1300,s1809Rpc3LSS1b,OVERLAP,0.5096,5158,0,0,,,7020,3,0,0,0,482,0,0,,,no shared event,empty,0
+s16Meff3j1300,s1809Rpv2L,OVERLAP,0.5096,5158,0,0,,,7020,0,0,,,482,20,0,0,0,empty,no shared event,
+s16Meff4j1000,s1809Rpc2L0b,OVERLAP,0.5096,67,0,0,,,122,1,0,0,0,693,3,0,0,0,no shared event,no shared event,0
+s16Meff4j1000,s1809Rpc2L1b,OVERLAP,0.5096,67,0,0,,,122,3,0,0,0,693,58,0,0,0,no shared event,no shared event,0
+s16Meff4j1000,s1809Rpc2L2b,OVERLAP,0.5096,67,0,0,,,122,7,0,0,0,693,98,0,0,0,no shared event,no shared event,0
+s16Meff4j1000,s1809Rpc3LSS1b,OVERLAP,0.5096,67,0,0,,,122,3,0,0,0,693,0,0,,,no shared event,empty,0
+s16Meff4j1000,s1809Rpv2L,OVERLAP,0.5096,67,0,0,,,122,0,0,,,693,20,0,0,0,empty,no shared event,
+s16Meff4j1400,s1809Rpc2L0b,OVERLAP,0.5096,167,0,0,,,270,1,0,0,0,1338,3,0,0,0,no shared event,no shared event,0
+s16Meff4j1400,s1809Rpc2L1b,OVERLAP,0.5096,167,0,0,,,270,3,0,0,0,1338,58,0,0,0,no shared event,no shared event,0
+s16Meff4j1400,s1809Rpc2L2b,OVERLAP,0.5096,167,0,0,,,270,7,0,0,0,1338,98,0,0,0,no shared event,no shared event,0
+s16Meff4j1400,s1809Rpc3LSS1b,OVERLAP,0.5096,167,0,0,,,270,3,0,0,0,1338,0,0,,,no shared event,empty,0
+s16Meff4j1400,s1809Rpv2L,OVERLAP,0.5096,167,0,0,,,270,0,0,,,1338,20,0,0,0,empty,no shared event,
+s16Meff4j1800,s1809Rpc2L0b,OVERLAP,0.5096,139,0,0,,,190,1,0,0,0,886,3,0,0,0,no shared event,no shared event,0
+s16Meff4j1800,s1809Rpc2L1b,OVERLAP,0.5096,139,0,0,,,190,3,0,0,0,886,58,0,0,0,no shared event,no shared event,0
+s16Meff4j1800,s1809Rpc2L2b,OVERLAP,0.5096,139,0,0,,,190,7,0,0,0,886,98,0,0,0,no shared event,no shared event,0
+s16Meff4j1800,s1809Rpc3LSS1b,OVERLAP,0.5096,139,0,0,,,190,3,0,0,0,886,0,0,,,no shared event,empty,0
+s16Meff4j1800,s1809Rpv2L,OVERLAP,0.5096,139,0,0,,,190,0,0,,,886,20,0,0,0,empty,no shared event,
+s16Meff4j2200,s1809Rpc2L0b,OVERLAP,0.5096,102,0,0,,,130,1,0,0,0,404,3,0,0,0,no shared event,no shared event,0
+s16Meff4j2200,s1809Rpc2L1b,OVERLAP,0.5096,102,0,0,,,130,3,0,0,0,404,58,0,0,0,no shared event,no shared event,0
+s16Meff4j2200,s1809Rpc2L2b,OVERLAP,0.5096,102,0,0,,,130,7,0,0,0,404,98,0,0,0,no shared event,no shared event,0
+s16Meff4j2200,s1809Rpc3LSS1b,OVERLAP,0.5096,102,0,0,,,130,3,0,0,0,404,0,0,,,no shared event,empty,0
+s16Meff4j2200,s1809Rpv2L,OVERLAP,0.5096,102,0,0,,,130,0,0,,,404,20,0,0,0,empty,no shared event,
+s16Meff4j2600,s1809Rpc2L0b,OVERLAP,0.5096,41,0,0,,,50,1,0,0,0,203,3,0,0,0,no shared event,no shared event,0
+s16Meff4j2600,s1809Rpc2L1b,OVERLAP,0.5096,41,0,0,,,50,3,0,0,0,203,58,0,0,0,no shared event,no shared event,0
+s16Meff4j2600,s1809Rpc2L2b,OVERLAP,0.5096,41,0,0,,,50,7,0,0,0,203,98,0,0,0,no shared event,no shared event,0
+s16Meff4j2600,s1809Rpc3LSS1b,OVERLAP,0.5096,41,0,0,,,50,3,0,0,0,203,0,0,,,no shared event,empty,0
+s16Meff4j2600,s1809Rpv2L,OVERLAP,0.5096,41,0,0,,,50,0,0,,,203,20,0,0,0,empty,no shared event,
+s16Meff4j3000,s1809Rpc2L0b,OVERLAP,0.5096,26,0,0,,,32,1,0,0,0,121,3,0,0,0,no shared event,no shared event,0
+s16Meff4j3000,s1809Rpc2L1b,OVERLAP,0.5096,26,0,0,,,32,3,0,0,0,121,58,0,0,0,no shared event,no shared event,0
+s16Meff4j3000,s1809Rpc2L2b,OVERLAP,0.5096,26,0,0,,,32,7,0,0,0,121,98,0,0,0,no shared event,no shared event,0
+s16Meff4j3000,s1809Rpc3LSS1b,OVERLAP,0.5096,26,0,0,,,32,3,0,0,0,121,0,0,,,no shared event,empty,0
+s16Meff4j3000,s1809Rpv2L,OVERLAP,0.5096,26,0,0,,,32,0,0,,,121,20,0,0,0,empty,no shared event,
+s16Meff5j1600,s1809Rpc2L0b,OVERLAP,0.5096,77,0,0,,,204,1,0,0,0,1174,3,0,0,0,no shared event,no shared event,0
+s16Meff5j1600,s1809Rpc2L1b,OVERLAP,0.5096,77,0,0,,,204,3,0,0,0,1174,58,0,0,0,no shared event,no shared event,0
+s16Meff5j1600,s1809Rpc2L2b,OVERLAP,0.5096,77,0,0,,,204,7,0,0,0,1174,98,0,0,0,no shared event,no shared event,0
+s16Meff5j1600,s1809Rpc3LSS1b,OVERLAP,0.5096,77,0,0,,,204,3,0,0,0,1174,0,0,,,no shared event,empty,0
+s16Meff5j1600,s1809Rpv2L,OVERLAP,0.5096,77,0,0,,,204,0,0,,,1174,20,0,0,0,empty,no shared event,
+s16Meff5j1700,s1809Rpc2L0b,OVERLAP,0.5096,379,0,0,,,539,1,0,0,0,313,3,0,0,0,no shared event,no shared event,0
+s16Meff5j1700,s1809Rpc2L1b,OVERLAP,0.5096,379,0,0,,,539,3,0,0,0,313,58,0,0,0,no shared event,no shared event,0
+s16Meff5j1700,s1809Rpc2L2b,OVERLAP,0.5096,379,0,0,,,539,7,0,0,0,313,98,0,0,0,no shared event,no shared event,0
+s16Meff5j1700,s1809Rpc3LSS1b,OVERLAP,0.5096,379,0,0,,,539,3,0,0,0,313,0,0,,,no shared event,empty,0
+s16Meff5j1700,s1809Rpv2L,OVERLAP,0.5096,379,0,0,,,539,0,0,,,313,20,0,0,0,empty,no shared event,
+s16Meff5j2000,s1809Rpc2L0b,OVERLAP,0.5096,465,0,0,,,619,1,0,0,0,789,3,0,0,0,no shared event,no shared event,0
+s16Meff5j2000,s1809Rpc2L1b,OVERLAP,0.5096,465,0,0,,,619,3,0,0,0,789,58,0,0,0,no shared event,no shared event,0
+s16Meff5j2000,s1809Rpc2L2b,OVERLAP,0.5096,465,0,0,,,619,7,0,0,0,789,98,0,0,0,no shared event,no shared event,0
+s16Meff5j2000,s1809Rpc3LSS1b,OVERLAP,0.5096,465,0,0,,,619,3,0,0,0,789,0,0,,,no shared event,empty,0
+s16Meff5j2000,s1809Rpv2L,OVERLAP,0.5096,465,0,0,,,619,0,0,,,789,20,0,0,0,empty,no shared event,
+s16Meff5j2600,s1809Rpc2L0b,OVERLAP,0.5096,207,0,0,,,244,1,0,0,0,181,3,0,0,0,no shared event,no shared event,0
+s16Meff5j2600,s1809Rpc2L1b,OVERLAP,0.5096,207,0,0,,,244,3,0,0,0,181,58,0,0,0,no shared event,no shared event,0
+s16Meff5j2600,s1809Rpc2L2b,OVERLAP,0.5096,207,0,0,,,244,7,0,0,0,181,98,0,0,0,no shared event,no shared event,0
+s16Meff5j2600,s1809Rpc3LSS1b,OVERLAP,0.5096,207,0,0,,,244,3,0,0,0,181,0,0,,,no shared event,empty,0
+s16Meff5j2600,s1809Rpv2L,OVERLAP,0.5096,207,0,0,,,244,0,0,,,181,20,0,0,0,empty,no shared event,
+s16Meff6j1200,s1809Rpc2L0b,OVERLAP,0.5096,104,0,0,,,323,1,0,0,0,1957,3,0,0,0,no shared event,no shared event,0
+s16Meff6j1200,s1809Rpc2L1b,OVERLAP,0.5096,104,0,0,,,323,3,0,0,0,1957,58,0,0,0,no shared event,no shared event,0
+s16Meff6j1200,s1809Rpc2L2b,OVERLAP,0.5096,104,0,0,,,323,7,0,0,0,1957,98,0,0,0,no shared event,no shared event,0
+s16Meff6j1200,s1809Rpc3LSS1b,OVERLAP,0.5096,104,0,0,,,323,3,0,0,0,1957,0,0,,,no shared event,empty,0
+s16Meff6j1200,s1809Rpv2L,OVERLAP,0.5096,104,0,0,,,323,0,0,,,1957,20,0,0,0,empty,no shared event,
+s16Meff6j1800,s1809Rpc2L0b,OVERLAP,0.5096,6,0,0,,,15,1,0,0,0,620,3,0,0,0,no shared event,no shared event,0
+s16Meff6j1800,s1809Rpc2L1b,OVERLAP,0.5096,6,0,0,,,15,3,0,0,0,620,58,0,0,0,no shared event,no shared event,0
+s16Meff6j1800,s1809Rpc2L2b,OVERLAP,0.5096,6,0,0,,,15,7,0,0,0,620,98,0,0,0,no shared event,no shared event,0
+s16Meff6j1800,s1809Rpc3LSS1b,OVERLAP,0.5096,6,0,0,,,15,3,0,0,0,620,0,0,,,no shared event,empty,0
+s16Meff6j1800,s1809Rpv2L,OVERLAP,0.5096,6,0,0,,,15,0,0,,,620,20,0,0,0,empty,no shared event,
+s16Meff6j2200,s1809Rpc2L0b,OVERLAP,0.5096,4,0,0,,,8,1,0,0,0,249,3,0,0,0,no shared event,no shared event,0
+s16Meff6j2200,s1809Rpc2L1b,OVERLAP,0.5096,4,0,0,,,8,3,0,0,0,249,58,0,0,0,no shared event,no shared event,0
+s16Meff6j2200,s1809Rpc2L2b,OVERLAP,0.5096,4,0,0,,,8,7,0,0,0,249,98,0,0,0,no shared event,no shared event,0
+s16Meff6j2200,s1809Rpc3LSS1b,OVERLAP,0.5096,4,0,0,,,8,3,0,0,0,249,0,0,,,no shared event,empty,0
+s16Meff6j2200,s1809Rpv2L,OVERLAP,0.5096,4,0,0,,,8,0,0,,,249,20,0,0,0,empty,no shared event,
+s16Meff6j2600,s1809Rpc2L0b,OVERLAP,0.5096,3,0,0,,,8,1,0,0,0,130,3,0,0,0,no shared event,no shared event,0
+s16Meff6j2600,s1809Rpc2L1b,OVERLAP,0.5096,3,0,0,,,8,3,0,0,0,130,58,0,0,0,no shared event,no shared event,0
+s16Meff6j2600,s1809Rpc2L2b,OVERLAP,0.5096,3,0,0,,,8,7,0,0,0,130,98,0,0,0,no shared event,no shared event,0
+s16Meff6j2600,s1809Rpc3LSS1b,OVERLAP,0.5096,3,0,0,,,8,3,0,0,0,130,0,0,,,no shared event,empty,0
+s16Meff6j2600,s1809Rpv2L,OVERLAP,0.5096,3,0,0,,,8,0,0,,,130,20,0,0,0,empty,no shared event,

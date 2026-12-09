@@ -1,0 +1,491 @@
+info analysis
+  title "ATLAS-SUSY-2016-07 Meff (arXiv:1712.02332)"
+  experiment ATLAS
+  sqrtS 13.0
+
+object s16jets20
+  take JET
+  select pT(JET) > 20
+  select abs(eta(JET)) < 2.8
+
+object s16eleRaw
+  take ELE
+  select pT(ELE) > 7
+  select abs(eta(ELE)) < 2.47
+
+object s16muoRaw
+  take MUO
+  select pT(MUO) > 7
+  select abs(eta(MUO)) < 2.7
+
+# (1) b-jet exception: since mixing "dR(...) or BTag(...)" does not work correctly in
+#     CutLang (tested), the exception is applied on the electron side: an electron
+#     within dR<0.2 of a b-jet is not used for jet cleaning -> the b-jet is kept.
+#     (Only difference: an electron within dR<0.2 of both a b-jet and a non-b-jet; this
+#      requires two anti-kt R=0.4 jets closer than 0.4, which does not occur in practice.)
+object s16bJetsOR
+  take s16jets20
+  select BTag(s16jets20) == 1
+  select abs(eta(s16jets20)) < 2.5
+
+object s16eleForJetOR
+  take s16eleRaw
+  select dR(s16eleRaw, allof(s16bJetsOR)) > 0.2
+
+object s16jetsNoE
+  take s16jets20
+  select dR(s16jets20, allof(s16eleForJetOR)) > 0.2
+
+object s16baseEle
+  take s16eleRaw
+  select dR(s16eleRaw, allof(s16jetsNoE)) > 0.4
+
+object s16baseMuo
+  take s16muoRaw
+  select dR(s16muoRaw, allof(s16jetsNoE)) < 0.2 or dR(s16muoRaw, allof(s16jetsNoE)) >= min(0.4, 0.04 + 10 / pT(s16muoRaw))
+
+object s16baseLeptons : Union(s16baseEle, s16baseMuo)
+
+object s16cleanJets
+  take s16jetsNoE
+  select dR(s16jetsNoE, allof(s16baseMuo)) > 0.2
+
+object s16sigJets
+  take s16cleanJets
+  select pT(s16cleanJets) > 50
+
+object s16fatJets
+  take FJET
+  select pT(FJET) > 200
+
+# ---------------------------------------------------------------------
+# Variables
+# H_T: the paper says "all jets" -> cleaned jets with pT>20 GeV.
+# (CheckMATE uses pT>50 for 2015-06; to switch, replace s15cleanJets -> s15sigJets)
+# ---------------------------------------------------------------------
+define vHT = fHT(s16cleanJets)
+define vMetSig20 = MET / sqrt(vHT)
+define vHT50 = fHT(s16sigJets)
+define vMetSig = MET / sqrt(vHT50)
+define vMeffIncl = fHT(s16sigJets) + MET
+define vMeff4 = sum( pT(s16sigJets[0:3]) ) + MET
+define vMeff5 = sum( pT(s16sigJets[0:4]) ) + MET
+define vMeff6 = sum( pT(s16sigJets[0:5]) ) + MET
+define vDphiAll = min( dphi(s16sigJets[0:], METLV[0]) )
+define vEtaMax2 = max( eta(s16sigJets[0:1]) )
+define vEtaMin2 = min( eta(s16sigJets[0:1]) )
+define vEtaMax4 = max( eta(s16sigJets[0:3]) )
+define vEtaMin4 = min( eta(s16sigJets[0:3]) )
+define vEtaMax6 = max( eta(s16sigJets[0:5]) )
+define vEtaMin6 = min( eta(s16sigJets[0:5]) )
+define vAplan = fAplanarity(s16sigJets)
+
+region s16Meff2j1200
+  select size(s16sigJets) >= 2
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 313
+  select pT(s16sigJets[0]) > 250
+  select pT(s16sigJets[1]) > 250
+  select vEtaMax2 < 0.8
+  select vEtaMin2 > -0.8
+  select dphi(s16sigJets[0], METLV[0]) > 0.8
+  select dphi(s16sigJets[1], METLV[0]) > 0.8
+  select size(s16sigJets) < 3 or dphi(s16sigJets[2], METLV[0]) > 0.8
+  select vDphiAll > 0.4
+  select vMetSig20 > 14
+  select vMeffIncl > 1200
+  select vMetSig > 14
+
+region s16Meff2j1600
+  select size(s16sigJets) >= 2
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 440
+  select pT(s16sigJets[0]) > 300
+  select pT(s16sigJets[1]) > 300
+  select vEtaMax2 < 1.2
+  select vEtaMin2 > -1.2
+  select dphi(s16sigJets[0], METLV[0]) > 0.8
+  select dphi(s16sigJets[1], METLV[0]) > 0.8
+  select size(s16sigJets) < 3 or dphi(s16sigJets[2], METLV[0]) > 0.8
+  select vDphiAll > 0.4
+  select vMetSig20 > 18
+  select vMeffIncl > 1600
+  select vMetSig > 18
+
+region s16Meff2j2000
+  select size(s16sigJets) >= 2
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 476
+  select pT(s16sigJets[0]) > 350
+  select pT(s16sigJets[1]) > 350
+  select vEtaMax2 < 1.2
+  select vEtaMin2 > -1.2
+  select dphi(s16sigJets[0], METLV[0]) > 0.8
+  select dphi(s16sigJets[1], METLV[0]) > 0.8
+  select size(s16sigJets) < 3 or dphi(s16sigJets[2], METLV[0]) > 0.8
+  select vDphiAll > 0.4
+  select vMetSig20 > 18
+  select vMeffIncl > 2000
+  select vMetSig > 18
+
+region s16Meff2j2400
+  select size(s16sigJets) >= 2
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 476
+  select pT(s16sigJets[0]) > 350
+  select pT(s16sigJets[1]) > 350
+  select vEtaMax2 < 1.2
+  select vEtaMin2 > -1.2
+  select dphi(s16sigJets[0], METLV[0]) > 0.8
+  select dphi(s16sigJets[1], METLV[0]) > 0.8
+  select size(s16sigJets) < 3 or dphi(s16sigJets[2], METLV[0]) > 0.8
+  select vDphiAll > 0.4
+  select vMetSig20 > 18
+  select vMeffIncl > 2400
+  select vMetSig > 18
+
+region s16Meff2j2800
+  select size(s16sigJets) >= 2
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 476
+  select pT(s16sigJets[0]) > 350
+  select pT(s16sigJets[1]) > 350
+  select vEtaMax2 < 1.2
+  select vEtaMin2 > -1.2
+  select dphi(s16sigJets[0], METLV[0]) > 0.8
+  select dphi(s16sigJets[1], METLV[0]) > 0.8
+  select size(s16sigJets) < 3 or dphi(s16sigJets[2], METLV[0]) > 0.8
+  select vDphiAll > 0.4
+  select vMetSig20 > 18
+  select vMeffIncl > 2800
+  select vMetSig > 18
+
+region s16Meff2j3600
+  select size(s16sigJets) >= 2
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 476
+  select pT(s16sigJets[0]) > 350
+  select pT(s16sigJets[1]) > 350
+  select dphi(s16sigJets[0], METLV[0]) > 0.8
+  select dphi(s16sigJets[1], METLV[0]) > 0.8
+  select size(s16sigJets) < 3 or dphi(s16sigJets[2], METLV[0]) > 0.8
+  select vDphiAll > 0.4
+  select vMetSig20 > 18
+  select vMeffIncl > 3600
+  select vMetSig > 18
+
+region s16Meff2j2100
+  select size(s16sigJets) >= 2
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 662
+  select pT(s16sigJets[0]) > 600
+  select pT(s16sigJets[1]) > 50
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select size(s16sigJets) < 3 or dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.2
+  select vMetSig20 > 26
+  select vMeffIncl > 2100
+  select vMetSig > 26
+
+region s16Meff3j1300
+  select size(s16sigJets) >= 3
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 452
+  select pT(s16sigJets[0]) > 700
+  select pT(s16sigJets[1]) > 50
+  select pT(s16sigJets[2]) > 50
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.2
+  select vMetSig20 > 16
+  select vMeffIncl > 1300
+  select vMetSig > 16
+
+region s16Meff4j1000
+  select size(s16sigJets) >= 4
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16sigJets[0]) > 200
+  select pT(s16sigJets[1]) > 100
+  select pT(s16sigJets[2]) > 100
+  select pT(s16sigJets[3]) > 100
+  select vEtaMax4 < 1.2
+  select vEtaMin4 > -1.2
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.4
+  select MET / vMeff4 > 0.3
+  select vAplan > 0.04
+  select vMeffIncl > 1000
+
+region s16Meff4j1400
+  select size(s16sigJets) >= 4
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16sigJets[0]) > 200
+  select pT(s16sigJets[1]) > 100
+  select pT(s16sigJets[2]) > 100
+  select pT(s16sigJets[3]) > 100
+  select vEtaMax4 < 2.0
+  select vEtaMin4 > -2.0
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.4
+  select MET / vMeff4 > 0.25
+  select vAplan > 0.04
+  select vMeffIncl > 1400
+
+region s16Meff4j1800
+  select size(s16sigJets) >= 4
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16sigJets[0]) > 200
+  select pT(s16sigJets[1]) > 100
+  select pT(s16sigJets[2]) > 100
+  select pT(s16sigJets[3]) > 100
+  select vEtaMax4 < 2.0
+  select vEtaMin4 > -2.0
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.4
+  select MET / vMeff4 > 0.25
+  select vAplan > 0.04
+  select vMeffIncl > 1800
+
+region s16Meff4j2200
+  select size(s16sigJets) >= 4
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16sigJets[0]) > 200
+  select pT(s16sigJets[1]) > 100
+  select pT(s16sigJets[2]) > 100
+  select pT(s16sigJets[3]) > 100
+  select vEtaMax4 < 2.0
+  select vEtaMin4 > -2.0
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.4
+  select MET / vMeff4 > 0.25
+  select vAplan > 0.04
+  select vMeffIncl > 2200
+
+region s16Meff4j2600
+  select size(s16sigJets) >= 4
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16sigJets[0]) > 200
+  select pT(s16sigJets[1]) > 150
+  select pT(s16sigJets[2]) > 150
+  select pT(s16sigJets[3]) > 150
+  select vEtaMax4 < 2.0
+  select vEtaMin4 > -2.0
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.4
+  select MET / vMeff4 > 0.2
+  select vAplan > 0.04
+  select vMeffIncl > 2600
+
+region s16Meff4j3000
+  select size(s16sigJets) >= 4
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16sigJets[0]) > 200
+  select pT(s16sigJets[1]) > 150
+  select pT(s16sigJets[2]) > 150
+  select pT(s16sigJets[3]) > 150
+  select vEtaMax4 < 2.0
+  select vEtaMin4 > -2.0
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.4
+  select MET / vMeff4 > 0.2
+  select vAplan > 0.04
+  select vMeffIncl > 3000
+
+region s16Meff5j1700
+  select size(s16sigJets) >= 5
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 385
+  select pT(s16sigJets[0]) > 700
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.2
+  select MET / vMeff5 > 0.3
+  select vMeffIncl > 1700
+
+region s16Meff5j1600
+  select size(s16sigJets) >= 5
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16sigJets[0]) > 200
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.2
+  select MET / vMeff5 > 0.15
+  select vAplan > 0.08
+  select vMeffIncl > 1600
+
+region s16Meff5j2000
+  select size(s16sigJets) >= 5
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 300
+  select pT(s16sigJets[0]) > 200
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.4
+  select vMetSig20 > 15
+  select vMeffIncl > 2000
+  select vMetSig > 15
+
+region s16Meff5j2600
+  select size(s16sigJets) >= 5
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 360
+  select pT(s16sigJets[0]) > 200
+  select dphi(s16sigJets[0], METLV[0]) > 0.8
+  select dphi(s16sigJets[1], METLV[0]) > 0.8
+  select dphi(s16sigJets[2], METLV[0]) > 0.8
+  select vDphiAll > 0.4
+  select vMetSig20 > 18
+  select vMeffIncl > 2600
+  select vMetSig > 18
+
+region s16Meff6j1200
+  select size(s16sigJets) >= 6
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16sigJets[0]) > 200
+  select vEtaMax6 < 2.0
+  select vEtaMin6 > -2.0
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.2
+  select MET / vMeff6 > 0.25
+  select vMeffIncl > 1200
+
+region s16Meff6j1800
+  select size(s16sigJets) >= 6
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16sigJets[0]) > 200
+  select pT(s16sigJets[1]) > 100
+  select pT(s16sigJets[2]) > 100
+  select pT(s16sigJets[3]) > 100
+  select pT(s16sigJets[4]) > 100
+  select pT(s16sigJets[5]) > 100
+  select vEtaMax6 < 2.0
+  select vEtaMin6 > -2.0
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.2
+  select MET / vMeff6 > 0.2
+  select vAplan > 0.04
+  select vMeffIncl > 1800
+
+region s16Meff6j2200
+  select size(s16sigJets) >= 6
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16sigJets[0]) > 200
+  select pT(s16sigJets[1]) > 100
+  select pT(s16sigJets[2]) > 100
+  select pT(s16sigJets[3]) > 100
+  select pT(s16sigJets[4]) > 100
+  select pT(s16sigJets[5]) > 100
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.2
+  select MET / vMeff6 > 0.2
+  select vAplan > 0.08
+  select vMeffIncl > 2200
+
+region s16Meff6j2600
+  select size(s16sigJets) >= 6
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16sigJets[0]) > 200
+  select pT(s16sigJets[1]) > 100
+  select pT(s16sigJets[2]) > 100
+  select pT(s16sigJets[3]) > 100
+  select pT(s16sigJets[4]) > 100
+  select pT(s16sigJets[5]) > 100
+  select dphi(s16sigJets[0], METLV[0]) > 0.4
+  select dphi(s16sigJets[1], METLV[0]) > 0.4
+  select dphi(s16sigJets[2], METLV[0]) > 0.4
+  select vDphiAll > 0.2
+  select MET / vMeff6 > 0.15
+  select vAplan > 0.08
+  select vMeffIncl > 2600
+
+region s16Meff2jB1600
+  select size(s16sigJets) >= 1
+  select size(s16fatJets) >= 2
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16fatJets[0]) > 200
+  select pT(s16fatJets[1]) > 200
+  select m(s16fatJets[0]) [] 60 110
+  select m(s16fatJets[1]) [] 60 110
+  select dphi(s16sigJets[0], METLV[0]) > 0.6
+  select size(s16sigJets) < 2 or dphi(s16sigJets[1], METLV[0]) > 0.6
+  select size(s16sigJets) < 3 or dphi(s16sigJets[2], METLV[0]) > 0.6
+  select vDphiAll > 0.4
+  select vMetSig20 > 20
+  select vMeffIncl > 1600
+  select vMetSig > 20
+
+region s16Meff2jB2400
+  select size(s16sigJets) >= 1
+  select size(s16fatJets) >= 2
+  select size(s16baseEle) == 0
+  select size(s16baseMuo) == 0
+  select MET > 250
+  select pT(s16fatJets[0]) > 200
+  select pT(s16fatJets[1]) > 200
+  select m(s16fatJets[0]) [] 60 110
+  select m(s16fatJets[1]) [] 60 110
+  select dphi(s16sigJets[0], METLV[0]) > 0.6
+  select size(s16sigJets) < 2 or dphi(s16sigJets[1], METLV[0]) > 0.6
+  select size(s16sigJets) < 3 or dphi(s16sigJets[2], METLV[0]) > 0.6
+  select vDphiAll > 0.4
+  select vMetSig20 > 20
+  select vMeffIncl > 2400
+  select vMetSig > 20

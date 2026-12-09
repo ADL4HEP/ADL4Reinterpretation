@@ -1,0 +1,218 @@
+  Parser: C++ (adl_to_json)
+  Loading: main:ATLAS-SUSY-2015-06/ATLAS-SUSY-2015-06_Delphes.adl
+    objects: ['s15jets20', 's15eleRaw', 's15muoRaw', 's15cleanJets', 's15baseEle', 's15baseMuo', 's15baseLeptons', 's15sigJets']
+    defines: ['vht', 'vmetsig', 'vmeffincl', 'vmeff4', 'vmeff5', 'vmeff6', 'vdphiall', 'vaplan']
+    regions: ['s15SR2jl', 's15SR2jm', 's15SR2jt', 's15SR4jt', 's15SR5j', 's15SR6jm', 's15SR6jt']
+  Loading: main:ATLAS-SUSY-2016-07/ATLAS-SUSY-2016-07_Delphes.adl
+    objects: ['s16jets20', 's16eleRaw', 's16muoRaw', 's16bJetsOR', 's16eleForJetOR', 's16jetsNoE', 's16baseEle', 's16baseMuo', 's16baseLeptons', 's16cleanJets', 's16sigJets', 's16fatJets']
+    defines: ['vht', 'vmetsig', 'vmeffincl', 'vmeff4', 'vmeff5', 'vmeff6', 'vdphiall', 'vetamax2', 'vetamin2', 'vetamax4', 'vetamin4', 'vetamax6', 'vetamin6', 'vaplan']
+    regions: ['s16Meff2j1200', 's16Meff2j1600', 's16Meff2j2000', 's16Meff2j2400', 's16Meff2j2800', 's16Meff2j3600', 's16Meff2j2100', 's16Meff3j1300', 's16Meff4j1000', 's16Meff4j1400', 's16Meff4j1800', 's16Meff4j2200', 's16Meff4j2600', 's16Meff4j3000', 's16Meff5j1700', 's16Meff5j1600', 's16Meff5j2000', 's16Meff5j2600', 's16Meff6j1200', 's16Meff6j1800', 's16Meff6j2200', 's16Meff6j2600', 's16Meff2jB1600', 's16Meff2jB2400']
+
+════════════════════════════════════════════════════════════════════════════
+  ATLAS-SUSY-2015-06_Delphes.adl  ↔  ATLAS-SUSY-2016-07_Delphes.adl
+  Overall: ⚠  OVERLAP
+════════════════════════════════════════════════════════════════════════════
+
+  Object Definitions
+────────────────────────────────────────────────────────────────────────────
+  s15jets20 (JET)  ↔  s16jets20 (JET)  [STRUCT MATCH]  =  EQUAL
+  s15jets20 (JET)  ↔  s16bJetsOR (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s15jets20 (JET)  ↔  s16jetsNoE (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s15jets20 (JET)  ↔  s16cleanJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s15jets20 (JET)  ↔  s16sigJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s15eleRaw (ELE)  ↔  s16eleRaw (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s15eleRaw (ELE)  ↔  s16eleForJetOR (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s15eleRaw (ELE)  ↔  s16baseEle (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s15muoRaw (MUO)  ↔  s16muoRaw (MUO)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s15muoRaw (MUO)  ↔  s16baseMuo (MUO)  [STRUCT MATCH]  ⚠  OVERLAP
+  s15muoRaw (MUO)  ↔  s16baseLeptons (MUO)  [STRUCT MATCH]  ⚠  OVERLAP
+  s15cleanJets (JET)  ↔  s16jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s15cleanJets (JET)  ↔  s16bJetsOR (JET)  [STRUCT MATCH]  ⚠  OVERLAP
+  s15cleanJets (JET)  ↔  s16jetsNoE (JET)  [STRUCT MATCH]  =  EQUAL
+  s15cleanJets (JET)  ↔  s16cleanJets (JET)  [STRUCT MATCH]  =  EQUAL
+  s15cleanJets (JET)  ↔  s16sigJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s15baseEle (ELE)  ↔  s16eleRaw (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s15baseEle (ELE)  ↔  s16eleForJetOR (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s15baseEle (ELE)  ↔  s16baseEle (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s15baseMuo (MUO)  ↔  s16muoRaw (MUO)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s15baseMuo (MUO)  ↔  s16baseMuo (MUO)  [STRUCT MATCH]  ✓  DISJOINT
+  s15baseMuo (MUO)  ↔  s16baseLeptons (MUO)  [STRUCT MATCH]  ✓  DISJOINT
+  s15baseLeptons (MUO)  ↔  s16muoRaw (MUO)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s15baseLeptons (MUO)  ↔  s16baseMuo (MUO)  [STRUCT MATCH]  ✓  DISJOINT
+  s15baseLeptons (MUO)  ↔  s16baseLeptons (MUO)  [STRUCT MATCH]  ✓  DISJOINT
+  s15sigJets (JET)  ↔  s16jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s15sigJets (JET)  ↔  s16bJetsOR (JET)  [STRUCT MATCH]  ⚠  OVERLAP
+  s15sigJets (JET)  ↔  s16jetsNoE (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s15sigJets (JET)  ↔  s16cleanJets (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s15sigJets (JET)  ↔  s16sigJets (JET)  [STRUCT MATCH]  =  EQUAL
+
+  Region Pairs
+────────────────────────────────────────────────────────────────────────────
+  s15SR2jl  ↔  s16Meff2j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff2j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff2j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff2j2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff2j2800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff2j3600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff2j2100    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff3j1300    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff4j1000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff4j1400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff4j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff4j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff4j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff4j3000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff5j1700    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff5j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff5j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff5j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff6j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff6j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff6j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff6j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff2jB1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jl  ↔  s16Meff2jB2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff2j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff2j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff2j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff2j2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff2j2800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff2j3600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff2j2100    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff3j1300    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff4j1000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff4j1400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff4j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff4j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff4j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff4j3000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff5j1700    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff5j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff5j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff5j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff6j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff6j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff6j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff6j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff2jB1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jm  ↔  s16Meff2jB2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff2j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff2j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff2j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff2j2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff2j2800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff2j3600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff2j2100    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff3j1300    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff4j1000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff4j1400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff4j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff4j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff4j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff4j3000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff5j1700    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff5j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff5j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff5j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff6j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff6j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff6j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff6j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff2jB1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR2jt  ↔  s16Meff2jB2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff2j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff2j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff2j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff2j2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff2j2800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff2j3600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff2j2100    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff3j1300    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff4j1000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff4j1400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff4j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff4j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff4j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff4j3000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff5j1700    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff5j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff5j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff5j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff6j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff6j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff6j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff6j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff2jB1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR4jt  ↔  s16Meff2jB2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff2j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff2j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff2j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff2j2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff2j2800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff2j3600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff2j2100    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff3j1300    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff4j1000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff4j1400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff4j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff4j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff4j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff4j3000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff5j1700    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff5j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff5j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff5j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff6j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff6j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff6j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff6j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff2jB1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR5j  ↔  s16Meff2jB2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff2j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff2j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff2j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff2j2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff2j2800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff2j3600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff2j2100    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff3j1300    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff4j1000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff4j1400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff4j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff4j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff4j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff4j3000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff5j1700    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff5j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff5j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff5j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff6j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff6j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff6j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff6j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff2jB1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jm  ↔  s16Meff2jB2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff2j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff2j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff2j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff2j2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff2j2800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff2j3600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff2j2100    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff3j1300    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff4j1000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff4j1400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff4j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff4j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff4j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff4j3000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff5j1700    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff5j1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff5j2000    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff5j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff6j1200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff6j1800    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff6j2200    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff6j2600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff2jB1600    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
+  s15SR6jt  ↔  s16Meff2jB2400    ⚠  OVERLAP    [ELE, JET, MET, METLV, MUO]
