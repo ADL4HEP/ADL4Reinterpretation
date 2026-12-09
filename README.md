@@ -1,7 +1,7 @@
 # Overlaps of the signal regions of LHC searches
 
 This branch holds the overlap study of several LHC searches. For every pair of signal regions it gives two results:
-- the **static** relation that ADL-Overlap-Analyzer derives from the ADL files: EQUAL, SUBSET, SUPERSET, DISJOINT or OVERLAP;
+- the **static** relation that [ADL Overlap Analyzer](https://gitlab.com/openmapp/adl-overlap-analyzer) derives from the ADL files: EQUAL, SUBSET, SUPERSET, DISJOINT or OVERLAP;
 - the **dynamic** overlap measured with CutLang on simulated events: how many events two regions share, and how strongly their counts are correlated.
 
 The ADL files are on the `main` branch (`<analysis>/<analysis>_Delphes.adl`). Their validation is on the `validation` branch.
@@ -22,6 +22,7 @@ overlap/
 ├── pairwise/<A>_vs_<B>/                one folder per pair of analyses
 │   ├── correlations/  static/  figures/  pair_summary.csv
 │   └── combinability/                  only 2018-22_vs_2018-09
+├── EWKino-excess/                      static overlap around the compressed-electroweakino excess (own ADL files)
 └── scripts/                            compute_overlap.py, make_figures.py
 ```
 
@@ -63,7 +64,7 @@ For a combination the relevant matrix is that of the background mixture. It dete
 When two analyses use different data sets (3.2, 36.1 and 139 fb⁻¹, each containing the smaller ones), the count correlation is ℓκ with ℓ = √(L_small/L_large). See `pairwise/README.md`.
 
 ## Static verdicts
-The verdicts come from the ADL-Overlap-Analyzer: github.com/BerkayA8/CutLang-Overlap-Analyzer.
+The verdicts come from [ADL Overlap Analyzer](https://gitlab.com/openmapp/adl-overlap-analyzer).
 
 `verdicts.csv` lists one verdict per region pair, and `analyzer_output*.txt` contains the full analyzer output. In every sample, each SUBSET or SUPERSET verdict holds (n_ab equals the n of the smaller region) and each DISJOINT verdict holds (n_ab = 0).
 
@@ -71,7 +72,7 @@ The verdicts come from the ADL-Overlap-Analyzer: github.com/BerkayA8/CutLang-Ove
 
 ## **ADL Overlap Analyzer Repository**
 
-[https://github.com/BerkayA8/CutLang-Overlap-Analyzer](https://github.com/BerkayA8/CutLang-Overlap-Analyzer)
+[https://gitlab.com/openmapp/adl-overlap-analyzer](https://gitlab.com/openmapp/adl-overlap-analyzer)
 
 ---
 
