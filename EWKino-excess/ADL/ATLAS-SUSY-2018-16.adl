@@ -1,0 +1,755 @@
+info analysis
+  title ATLAS SUSY-2018-16: EWK compressed Higgsino, 1L/2L ISR and slepton signal regions (SimpleAnalysis EwkCompressed2018)
+  experiment ATLAS
+  id SUSY-2018-16
+  sqrtS 13.0
+  lumi 139.0
+
+info adl
+  inputformat SimpleAnalysis AnalysisEvent (collections: electrons, muons, jets, MET)
+
+# Converted from simple-analysis ANA-SUSY-2018-16.cxx (EwkCompressed2018)
+# Region names = accept() names. The 28 SR_VBF_* names are declared (addRegions) but never accepted: empty below.
+# Flags are input attributes, NOT proposals.
+# Object and overlap blocks are identical to ANA-SUSY-2018-16_VBF.adl (same C++ order).
+# C++ has no RestFrames #ifdef guard (ANA-SUSY-2018-16.cxx); RJR is used unconditionally.
+
+# ---- baseline objects (getElectrons(4.5, 2.47, EVeryLooseLH), getMuons(3, 2.5, MuMedium), getJets(20, 4.5)) ----
+object baseEle
+  take electrons
+  select pt >= 4.5
+  select abs(eta) < 2.47
+  select EVeryLooseLH == 1
+
+object baseMuo
+  take muons
+  select pt >= 3
+  select abs(eta) < 2.5
+  select MuMedium == 1
+
+object preJet
+  take jets
+  select pt >= 20
+  select abs(eta) < 4.5
+
+# countObjects(preJets, 20, 4.5, NOT(LooseBadJet)) is not 0 -> return
+object badJet
+  take preJet
+  select LooseBadJet == 0
+
+# ---- overlap removal (C++ order; each step sees the output of the previous one) ----
+# 1. jets = OR(preJets, baseElectrons, 0.2, NOT(BTag85MV2c10))
+object jetOR1
+  take preJet
+  reject BTag85MV2c10 == 0 and any(dR(this, baseEle) < 0.2)
+
+# 2. electrons = OR(electrons, jets, 0.4)  (jets after step 1)
+object eleOR1
+  take baseEle
+  reject any(dR(this, jetOR1) < 0.4)
+
+# 3. electrons = OR(electrons, muons, 0.01)  (original baseline muons)
+object eleOR2
+  take eleOR1
+  reject any(dR(this, baseMuo) < 0.01)
+
+# 4. jets = OR(jets, muons, 0.4, LessThan3Tracks)  (original baseline muons)
+object jetOR2
+  take jetOR1
+  reject LessThan3Tracks == 1 and any(dR(this, baseMuo) < 0.4)
+
+# 5. muons = OR(muons, jets, 0.4)  (jets after step 4)
+object muOR
+  take baseMuo
+  reject any(dR(this, jetOR2) < 0.4)
+
+# ---- signal objects (filterObjects with the C++ pT / |eta| / flag cuts) ----
+object sigJet
+  take jetOR2
+  select pt >= 30
+  select abs(eta) < 2.8
+  select JVT50Jet == 1
+
+object bJet
+  take jetOR2
+  select pt >= 20
+  select abs(eta) < 2.5
+  select BTag85MV2c10 == 1
+
+object sigEle
+  take eleOR2
+  select pt >= 4.5
+  select abs(eta) < 2.47
+  select EMediumLH == 1
+  select ED0Sigma5 == 1
+  select EZ05mm == 1
+  select EIsoGradient == 1
+
+object sigMuo
+  take muOR
+  select pt >= 3
+  select abs(eta) < 2.5
+  select MuD0Sigma3 == 1
+  select MuZ05mm == 1
+  select MuIsoFixedCutTightTrackOnly == 1
+
+# baseLeptons = baseElectrons + baseMuons (post overlap removal)
+object baseLep
+  take union(eleOR2, muOR)
+
+# signalLeptons = signalElectrons + signalMuons: SA operator+ sorts by pT (descending)
+object sigLep
+  take sort(union(sigEle, sigMuo), pt, descend)
+
+# ---- tracks (C++ baseTracks / signalTracks) ----
+# getElectrons/getMuons(0.5, 2.5), no ID cut; C++ default isolation arg (=1) not verifiable in this checkout, no cut added
+object preEleTrk
+  take electrons
+  select pt >= 0.5
+  select abs(eta) < 2.5
+
+object preMuTrk
+  take muons
+  select pt >= 0.5
+  select abs(eta) < 2.5
+
+# track candidate must not be a signal lepton (C++ operator==: exact 4-vector identity)
+object baseElTrk
+  take preEleTrk
+  reject any(pt == pt(sigEle) and eta == eta(sigEle) and phi == phi(sigEle) and E == E(sigEle))
+
+object baseMuTrk
+  take preMuTrk
+  reject any(pt == pt(sigMuo) and eta == eta(sigMuo) and phi == phi(sigMuo) and E == E(sigMuo))
+
+# baseTracks = baseElTracks + baseMuTracks (before the jet overlap removal)
+object baseTrk
+  take union(baseElTrk, baseMuTrk)
+
+# overlapRemoval(baseElTracks, baseJets, 0.5)
+object baseElTrkJ
+  take baseElTrk
+  reject any(dR(this, jetOR2) < 0.5)
+
+object baseMuTrkJ
+  take baseMuTrk
+  reject any(dR(this, jetOR2) < 0.5)
+
+# overlapRemoval(baseElTracks / baseMuTracks, baseTracks, 0.3): remove iff dR < 0.3 and cand != other (4-vector)
+object sigElTrkOR
+  take baseElTrkJ
+  reject any(dR(this, baseTrk) < 0.3 and not (pt == pt(baseTrk) and eta == eta(baseTrk) and phi == phi(baseTrk) and E == E(baseTrk)))
+
+object sigMuTrkOR
+  take baseMuTrkJ
+  reject any(dR(this, baseTrk) < 0.3 and not (pt == pt(baseTrk) and eta == eta(baseTrk) and phi == phi(baseTrk) and E == E(baseTrk)))
+
+object sigEleTrk
+  take sigElTrkOR
+  select pt >= 1
+  select abs(eta) < 2.5
+  select ED0Sigma5 == 1
+  select EZ05mm == 1
+
+object sigMuTrk
+  take sigMuTrkOR
+  select pt >= 1
+  select abs(eta) < 2.5
+  select MuD0Sigma3 == 1
+  select MuZ05mm == 1
+
+# signalTracks = signalElTracks + signalMuTracks (sorted by pT)
+object sigTrk
+  take sort(union(sigEleTrk, sigMuTrk), pt, descend)
+
+# ---- global defines (use only after the base region size selects) ----
+define jet1Pt = pt(sigJet[0])
+define dPhiJ1Met = abs(dphi(sigJet[0], MET))
+# calcMT(lep1, MET)
+define mt = sqrt(2*pt(sigLep[0])*pt(MET)*(1 - cos(dphi(sigLep[0], MET))))
+# signalBJets.size() == 0 (pass_common only; not an early return, and not applied to the 1LT branch)
+define bVeto = size(bJet) == 0
+
+# ---- RJR (RestFrames) ----
+# RJR tree comp: (RestFrames, C++ tree LAB/CM/S/ISR/V/L/I with combinatoric group VIS)
+#   frames: LAB (Lab) -> CM (Decay) -> {ISR (Visible), S (Decay) -> {V (Visible), L (Visible), I (Invisible)}}
+#   invisible group INV = {I}: InvMass (kSetMass)
+#   combinatoric group VIS of sigJet entries: ISR (SetNElementsForFrame(ISR, 1, false)), V (SetNElementsForFrame(V, 0, false));
+#     jigsaw SplitVis (kMinMasses): ISR set 0, V/I/L set 1
+#   visible inputs, all transFourVect() (pz = 0, eta = 0, mass kept): VIS group = each sigJet; L = sum of sigLep; invisible input MET (3-vector)
+# ADL-PROPOSAL[RJR]: RJR(tree).var = RestFrames variable of tree <tree> after analysing the event; reason: RestFrames reconstruction is not expressible in spec arithmetic
+# RJR(comp).R_ISR = C++ |p_I . unit(p_ISR)| / |p_ISR| in the CM frame (cxx:266), computed from the tree frames I and ISR
+define R_ISR = RJR(comp).R_ISR
+define M_S = RJR(comp).M_S
+
+# ---- lepton branches (2L and 1L+track); candidates exist only if the lepton-level cuts pass ----
+# ADL-PROPOSAL[MT2]: mT2(a, b, MET, mInvA[, mInvB]): asymmetric MT2 of visible a, b and MET; reason: no MT2 function in ADL
+# calcAMT2(lep1, lep2, MET, 100, 100)
+composite E2L
+  take cartesian(sigLep[:1] a, sigLep[1:2] b)
+  # pass_common_cuts, lepton-level part
+  select a.pt > 5
+  select (dR(a, b) > 0.05 and abs(a.pdgId) == 13 and abs(b.pdgId) == 13) or (dR(a, b) > 0.3 and abs(a.pdgId) == 11 and abs(b.pdgId) == 11)
+  select a.charge * b.charge < 0
+  select abs(a.pdgId) == abs(b.pdgId)
+  object LL = a + b
+  select (mass(LL) > 1 and mass(LL) < 60 and abs(a.pdgId) == 13 and abs(b.pdgId) == 13) or (mass(LL) > 3 and mass(LL) < 60 and abs(a.pdgId) == 11 and abs(b.pdgId) == 11)
+  select mass(LL) < 3 or mass(LL) > 3.2
+  # calcMTauTau(lep1, lep2, MET) in spec arithmetic (collinear xi solution, Minkowski dot)
+  # MTauTau < 0 or > 160  <=>  MSqTauTau < 0 or > 160^2
+  define tPx0 = a.pt*cos(a.phi)
+  define tPy0 = a.pt*sin(a.phi)
+  define tPz0 = a.pt*((2.718281828459045^(2*a.eta)) - 1) / (2*(2.718281828459045^(a.eta)))
+  define tE0 = a.E
+  define tPx1 = b.pt*cos(b.phi)
+  define tPy1 = b.pt*sin(b.phi)
+  define tPz1 = b.pt*((2.718281828459045^(2*b.eta)) - 1) / (2*(2.718281828459045^(b.eta)))
+  define tE1 = b.E
+  define tMx = pt(MET)*cos(phi(MET))
+  define tMy = pt(MET)*sin(phi(MET))
+  define tDet = tPx0*tPy1 - tPy0*tPx1
+  define tXi1 = (tMx*tPy1 - tPx1*tMy) / tDet
+  define tXi2 = (tMy*tPx0 - tPy0*tMx) / tDet
+  define tDot = tE0*tE1 - (tPx0*tPx1 + tPy0*tPy1 + tPz0*tPz1)
+  define MSqTauTau = (1 + tXi1)*(1 + tXi2)*2*tDot
+  select MSqTauTau < 0 or MSqTauTau > 25600
+  define mllE = mass(LL)
+  define mt2E = mT2(a, b, MET, 100, 100)
+  # keep_SR_E_high (metOverHtLep not used); min(10, 2+mll/3) = (12 + mll/3 - |8 - mll/3|)/2
+  define keepEH = bVeto == 1 and pt(MET) > 200 and mt < 60 and b.pt > (12 + mllE/3 - abs(8 - mllE/3))/2 and R_ISR < 1 and R_ISR > (0.85 + (0.98 - 0.02*mllE) + abs(0.85 - (0.98 - 0.02*mllE)))/2
+  # keep_SR_E_med (metOverHtLep > 10 as pt(MET) > 10*(pt1+pt2))
+  define keepEM = bVeto == 1 and mllE < 30 and pt(MET) > 120 and pt(MET) < 200 and pt(MET) > 10*(a.pt + b.pt) and M_S < 50
+  # keep_SR_E_low (metOverHtLep < 10)
+  define keepEL = bVeto == 1 and pt(MET) > 120 and pt(MET) < 200 and pt(MET) < 10*(a.pt + b.pt) and b.pt > 5 + mllE/4 and mt > 10 and mt < 60 and R_ISR < 1 and R_ISR > 0.8
+  define keepE2 = keepEH == 1 or keepEM == 1 or keepEL == 1
+  # keep_SR_S_high: min(20, 2.5+2.5(mT2-100)) = (22.5 + 2.5x - |17.5 - 2.5x|)/2 with x = mT2 - 100
+  define keepSH = bVeto == 1 and pt(MET) > 200 and mt2E > 100 and mt2E < 140 and b.pt > (22.5 + 2.5*(mt2E - 100) - abs(17.5 - 2.5*(mt2E - 100)))/2 and R_ISR < 1 and R_ISR > (0.85 + (0.98 - 0.02*(mt2E - 100)) + abs(0.85 - (0.98 - 0.02*(mt2E - 100))))/2
+  # keep_SR_S_low: min(15, 7.5+0.75x) = (22.5 + 0.75x - |7.5 - 0.75x|)/2
+  define keepSL = bVeto == 1 and pt(MET) > 150 and pt(MET) < 200 and mt2E > 100 and mt2E < 140 and b.pt > (22.5 + 0.75*(mt2E - 100) - abs(7.5 - 0.75*(mt2E - 100)))/2 and R_ISR < 1 and R_ISR > 0.8
+
+composite E1T
+  take cartesian(sigLep[:1] a, sigTrk[:1] t)
+  # pass_pre1LT_cuts, lepton-level part
+  select a.pt < 10
+  select dR(a, t) > 0.05 and dR(a, t) < 1.5
+  select a.charge * t.charge < 0
+  select abs(a.pdgId) == abs(t.pdgId)
+  object LL = a + t
+  select mass(LL) > 0.5 and mass(LL) < 5
+  select mass(LL) < 3 or mass(LL) > 3.2
+  define mllT = mass(LL)
+  # keep_SR_E_1LT: met > 200, metOverHtLep > 30, dPhiLepMet < 1, lep2Pt < 5
+  define keep1T = pt(MET) > 200 and pt(MET) > 30*(a.pt + t.pt) and abs(dphi(MET, LL)) < 1 and t.pt < 5
+
+# ---- region chain ----
+# Early returns of the C++ (shared by all regions)
+region base
+  # countObjects(preJets, 20, 4.5, NOT(LooseBadJet)) is not 0 -> return
+  select size(badJet) == 0
+  # baseLeptons.size() < 1 -> return
+  select size(baseLep) >= 1
+  # signalJets.size() < 1 -> return
+  select size(sigJet) >= 1
+  # !(is2L or is1LT) -> return
+  select size(sigLep) == 2 or (size(sigLep) == 1 and size(sigTrk) >= 1)
+
+# Cuts shared by all SRs: met > 120, jet1Pt > 100, minDPhiAllJetsMet > 0.4, dPhiJ1Met > 2.0
+region presel
+  take base
+  select pt(MET) > 120
+  select jet1Pt > 100
+  select all(abs(dphi(sigJet, MET)) > 0.4)
+  select dPhiJ1Met > 2.0
+
+# intermediate regions (2L branch, bins and OR are applied in the SRs below)
+region preEH
+  take presel
+  select any(keepEH(E2L) == 1)
+
+region preEM
+  take presel
+  select any(keepEM(E2L) == 1)
+
+region preEL
+  take presel
+  select any(keepEL(E2L) == 1)
+
+region preSH
+  take presel
+  select any(keepSH(E2L) == 1)
+
+region preSL
+  take presel
+  select any(keepSL(E2L) == 1)
+
+region pre1T
+  take presel
+  select size(sigLep) == 1
+  select any(keep1T(E1T) == 1)
+
+# ---- Electroweakino inclusive SRs ----
+# high
+region SR_E_high_iMLLa
+  take preEH
+  select any(mllE(E2L) < 1)
+region SR_E_high_iMLLb
+  take preEH
+  select any(mllE(E2L) < 2)
+region SR_E_high_iMLLc
+  take preEH
+  select any(mllE(E2L) < 3)
+region SR_E_high_iMLLd
+  take preEH
+  select any(mllE(E2L) < 5)
+region SR_E_high_iMLLe
+  take preEH
+  select any(mllE(E2L) < 10)
+region SR_E_high_iMLLf
+  take preEH
+  select any(mllE(E2L) < 20)
+region SR_E_high_iMLLg
+  take preEH
+  select any(mllE(E2L) < 30)
+region SR_E_high_iMLLh
+  take preEH
+  select any(mllE(E2L) < 40)
+region SR_E_high_iMLLi
+  take preEH
+  select any(mllE(E2L) < 60)
+
+# med
+region SR_E_med_iMLLa
+  take preEM
+  select any(mllE(E2L) < 1)
+region SR_E_med_iMLLb
+  take preEM
+  select any(mllE(E2L) < 2)
+region SR_E_med_iMLLc
+  take preEM
+  select any(mllE(E2L) < 3)
+region SR_E_med_iMLLd
+  take preEM
+  select any(mllE(E2L) < 5)
+region SR_E_med_iMLLe
+  take preEM
+  select any(mllE(E2L) < 10)
+region SR_E_med_iMLLf
+  take preEM
+  select any(mllE(E2L) < 20)
+region SR_E_med_iMLLg
+  take preEM
+  select any(mllE(E2L) < 30)
+region SR_E_med_iMLLh
+  take preEM
+  select any(mllE(E2L) < 40)
+region SR_E_med_iMLLi
+  take preEM
+  select any(mllE(E2L) < 60)
+
+# low
+region SR_E_low_iMLLa
+  take preEL
+  select any(mllE(E2L) < 1)
+region SR_E_low_iMLLb
+  take preEL
+  select any(mllE(E2L) < 2)
+region SR_E_low_iMLLc
+  take preEL
+  select any(mllE(E2L) < 3)
+region SR_E_low_iMLLd
+  take preEL
+  select any(mllE(E2L) < 5)
+region SR_E_low_iMLLe
+  take preEL
+  select any(mllE(E2L) < 10)
+region SR_E_low_iMLLf
+  take preEL
+  select any(mllE(E2L) < 20)
+region SR_E_low_iMLLg
+  take preEL
+  select any(mllE(E2L) < 30)
+region SR_E_low_iMLLh
+  take preEL
+  select any(mllE(E2L) < 40)
+region SR_E_low_iMLLi
+  take preEL
+  select any(mllE(E2L) < 60)
+
+# 1L1T
+region SR_E_lT_iMLLa
+  take pre1T
+  select any(mllT(E1T) < 1)
+region SR_E_lT_iMLLb
+  take pre1T
+  select any(mllT(E1T) < 2)
+region SR_E_lT_iMLLc
+  take pre1T
+  select any(mllT(E1T) < 3)
+region SR_E_lT_iMLLd
+  take pre1T
+  select any(mllT(E1T) < 5)
+region SR_E_lT_iMLLe
+  take pre1T
+  select any(mllT(E1T) < 10)
+region SR_E_lT_iMLLf
+  take pre1T
+  select any(mllT(E1T) < 20)
+region SR_E_lT_iMLLg
+  take pre1T
+  select any(mllT(E1T) < 30)
+region SR_E_lT_iMLLh
+  take pre1T
+  select any(mllT(E1T) < 40)
+region SR_E_lT_iMLLi
+  take pre1T
+  select any(mllT(E1T) < 60)
+
+# OR: keep_SR_E = high or med or low or 1LT (disjoint by lepton count and met)
+region SR_E_iMLLa
+  take presel
+  select (any(keepE2(E2L) == 1) and any(mllE(E2L) < 1)) or (size(sigLep) == 1 and any(keep1T(E1T) == 1) and any(mllT(E1T) < 1))
+region SR_E_iMLLb
+  take presel
+  select (any(keepE2(E2L) == 1) and any(mllE(E2L) < 2)) or (size(sigLep) == 1 and any(keep1T(E1T) == 1) and any(mllT(E1T) < 2))
+region SR_E_iMLLc
+  take presel
+  select (any(keepE2(E2L) == 1) and any(mllE(E2L) < 3)) or (size(sigLep) == 1 and any(keep1T(E1T) == 1) and any(mllT(E1T) < 3))
+region SR_E_iMLLd
+  take presel
+  select (any(keepE2(E2L) == 1) and any(mllE(E2L) < 5)) or (size(sigLep) == 1 and any(keep1T(E1T) == 1) and any(mllT(E1T) < 5))
+region SR_E_iMLLe
+  take presel
+  select (any(keepE2(E2L) == 1) and any(mllE(E2L) < 10)) or (size(sigLep) == 1 and any(keep1T(E1T) == 1) and any(mllT(E1T) < 10))
+region SR_E_iMLLf
+  take presel
+  select (any(keepE2(E2L) == 1) and any(mllE(E2L) < 20)) or (size(sigLep) == 1 and any(keep1T(E1T) == 1) and any(mllT(E1T) < 20))
+region SR_E_iMLLg
+  take presel
+  select (any(keepE2(E2L) == 1) and any(mllE(E2L) < 30)) or (size(sigLep) == 1 and any(keep1T(E1T) == 1) and any(mllT(E1T) < 30))
+region SR_E_iMLLh
+  take presel
+  select (any(keepE2(E2L) == 1) and any(mllE(E2L) < 40)) or (size(sigLep) == 1 and any(keep1T(E1T) == 1) and any(mllT(E1T) < 40))
+region SR_E_iMLLi
+  take presel
+  select (any(keepE2(E2L) == 1) and any(mllE(E2L) < 60)) or (size(sigLep) == 1 and any(keep1T(E1T) == 1) and any(mllT(E1T) < 60))
+
+# ---- Electroweakino exclusive SRs (C++ else-if chains: lower edge inclusive, upper exclusive) ----
+# high
+region SR_E_high_eMLLa
+  take preEH
+  select any(mllE(E2L) < 2)
+region SR_E_high_eMLLb
+  take preEH
+  select any(mllE(E2L) >= 2)
+  select any(mllE(E2L) < 3)
+region SR_E_high_eMLLc
+  take preEH
+  select any(mllE(E2L) >= 3)
+  select any(mllE(E2L) < 5)
+region SR_E_high_eMLLd
+  take preEH
+  select any(mllE(E2L) >= 5)
+  select any(mllE(E2L) < 10)
+region SR_E_high_eMLLe
+  take preEH
+  select any(mllE(E2L) >= 10)
+  select any(mllE(E2L) < 20)
+region SR_E_high_eMLLf
+  take preEH
+  select any(mllE(E2L) >= 20)
+  select any(mllE(E2L) < 30)
+region SR_E_high_eMLLg
+  take preEH
+  select any(mllE(E2L) >= 30)
+  select any(mllE(E2L) < 40)
+region SR_E_high_eMLLh
+  take preEH
+  select any(mllE(E2L) >= 40)
+  select any(mllE(E2L) < 60)
+
+# med
+region SR_E_med_eMLLa
+  take preEM
+  select any(mllE(E2L) < 2)
+region SR_E_med_eMLLb
+  take preEM
+  select any(mllE(E2L) >= 2)
+  select any(mllE(E2L) < 3)
+region SR_E_med_eMLLc
+  take preEM
+  select any(mllE(E2L) >= 3)
+  select any(mllE(E2L) < 5)
+region SR_E_med_eMLLd
+  take preEM
+  select any(mllE(E2L) >= 5)
+  select any(mllE(E2L) < 10)
+region SR_E_med_eMLLe
+  take preEM
+  select any(mllE(E2L) >= 10)
+  select any(mllE(E2L) < 20)
+region SR_E_med_eMLLf
+  take preEM
+  select any(mllE(E2L) >= 20)
+  select any(mllE(E2L) < 30)
+
+# low
+region SR_E_low_eMLLa
+  take preEL
+  select any(mllE(E2L) < 2)
+region SR_E_low_eMLLb
+  take preEL
+  select any(mllE(E2L) >= 2)
+  select any(mllE(E2L) < 3)
+region SR_E_low_eMLLc
+  take preEL
+  select any(mllE(E2L) >= 3)
+  select any(mllE(E2L) < 5)
+region SR_E_low_eMLLd
+  take preEL
+  select any(mllE(E2L) >= 5)
+  select any(mllE(E2L) < 10)
+region SR_E_low_eMLLe
+  take preEL
+  select any(mllE(E2L) >= 10)
+  select any(mllE(E2L) < 20)
+region SR_E_low_eMLLf
+  take preEL
+  select any(mllE(E2L) >= 20)
+  select any(mllE(E2L) < 30)
+region SR_E_low_eMLLg
+  take preEL
+  select any(mllE(E2L) >= 30)
+  select any(mllE(E2L) < 40)
+region SR_E_low_eMLLh
+  take preEL
+  select any(mllE(E2L) >= 40)
+  select any(mllE(E2L) < 60)
+
+# 1L1T
+region SR_E_lT_eMLLa
+  take pre1T
+  select any(mllT(E1T) < 1)
+region SR_E_lT_eMLLb
+  take pre1T
+  select any(mllT(E1T) >= 1)
+  select any(mllT(E1T) < 1.5)
+region SR_E_lT_eMLLc
+  take pre1T
+  select any(mllT(E1T) >= 1.5)
+  select any(mllT(E1T) < 2)
+region SR_E_lT_eMLLd
+  take pre1T
+  select any(mllT(E1T) >= 2)
+  select any(mllT(E1T) < 3)
+region SR_E_lT_eMLLe
+  take pre1T
+  select any(mllT(E1T) >= 3)
+  select any(mllT(E1T) < 4)
+region SR_E_lT_eMLLf
+  take pre1T
+  select any(mllT(E1T) >= 4)
+  select any(mllT(E1T) < 5)
+
+# ---- Slepton inclusive SRs (mT2 bins) ----
+# high
+region SR_S_high_iMT2a
+  take preSH
+  select any(mt2E(E2L) < 100.5)
+region SR_S_high_iMT2b
+  take preSH
+  select any(mt2E(E2L) < 101)
+region SR_S_high_iMT2c
+  take preSH
+  select any(mt2E(E2L) < 102)
+region SR_S_high_iMT2d
+  take preSH
+  select any(mt2E(E2L) < 105)
+region SR_S_high_iMT2e
+  take preSH
+  select any(mt2E(E2L) < 110)
+region SR_S_high_iMT2f
+  take preSH
+  select any(mt2E(E2L) < 120)
+region SR_S_high_iMT2g
+  take preSH
+  select any(mt2E(E2L) < 130)
+region SR_S_high_iMT2h
+  take preSH
+  select any(mt2E(E2L) < 140)
+
+# low
+region SR_S_low_iMT2a
+  take preSL
+  select any(mt2E(E2L) < 100.5)
+region SR_S_low_iMT2b
+  take preSL
+  select any(mt2E(E2L) < 101)
+region SR_S_low_iMT2c
+  take preSL
+  select any(mt2E(E2L) < 102)
+region SR_S_low_iMT2d
+  take preSL
+  select any(mt2E(E2L) < 105)
+region SR_S_low_iMT2e
+  take preSL
+  select any(mt2E(E2L) < 110)
+region SR_S_low_iMT2f
+  take preSL
+  select any(mt2E(E2L) < 120)
+region SR_S_low_iMT2g
+  take preSL
+  select any(mt2E(E2L) < 130)
+region SR_S_low_iMT2h
+  take preSL
+  select any(mt2E(E2L) < 140)
+
+# OR: keep_SR_S = high or low
+region SR_S_iMT2a
+  take presel
+  select (any(keepSH(E2L) == 1) or any(keepSL(E2L) == 1)) and any(mt2E(E2L) < 100.5)
+region SR_S_iMT2b
+  take presel
+  select (any(keepSH(E2L) == 1) or any(keepSL(E2L) == 1)) and any(mt2E(E2L) < 101)
+region SR_S_iMT2c
+  take presel
+  select (any(keepSH(E2L) == 1) or any(keepSL(E2L) == 1)) and any(mt2E(E2L) < 102)
+region SR_S_iMT2d
+  take presel
+  select (any(keepSH(E2L) == 1) or any(keepSL(E2L) == 1)) and any(mt2E(E2L) < 105)
+region SR_S_iMT2e
+  take presel
+  select (any(keepSH(E2L) == 1) or any(keepSL(E2L) == 1)) and any(mt2E(E2L) < 110)
+region SR_S_iMT2f
+  take presel
+  select (any(keepSH(E2L) == 1) or any(keepSL(E2L) == 1)) and any(mt2E(E2L) < 120)
+region SR_S_iMT2g
+  take presel
+  select (any(keepSH(E2L) == 1) or any(keepSL(E2L) == 1)) and any(mt2E(E2L) < 130)
+region SR_S_iMT2h
+  take presel
+  select (any(keepSH(E2L) == 1) or any(keepSL(E2L) == 1)) and any(mt2E(E2L) < 140)
+
+# ---- Slepton exclusive SRs (C++ else-if chain on mt2) ----
+# high
+region SR_S_high_eMT2a
+  take preSH
+  select any(mt2E(E2L) < 100.5)
+region SR_S_high_eMT2b
+  take preSH
+  select any(mt2E(E2L) >= 100.5)
+  select any(mt2E(E2L) < 101)
+region SR_S_high_eMT2c
+  take preSH
+  select any(mt2E(E2L) >= 101)
+  select any(mt2E(E2L) < 102)
+region SR_S_high_eMT2d
+  take preSH
+  select any(mt2E(E2L) >= 102)
+  select any(mt2E(E2L) < 105)
+region SR_S_high_eMT2e
+  take preSH
+  select any(mt2E(E2L) >= 105)
+  select any(mt2E(E2L) < 110)
+region SR_S_high_eMT2f
+  take preSH
+  select any(mt2E(E2L) >= 110)
+  select any(mt2E(E2L) < 120)
+region SR_S_high_eMT2g
+  take preSH
+  select any(mt2E(E2L) >= 120)
+  select any(mt2E(E2L) < 130)
+region SR_S_high_eMT2h
+  take preSH
+  select any(mt2E(E2L) >= 130)
+  select any(mt2E(E2L) < 140)
+
+# low
+region SR_S_low_eMT2a
+  take preSL
+  select any(mt2E(E2L) < 100.5)
+region SR_S_low_eMT2b
+  take preSL
+  select any(mt2E(E2L) >= 100.5)
+  select any(mt2E(E2L) < 101)
+region SR_S_low_eMT2c
+  take preSL
+  select any(mt2E(E2L) >= 101)
+  select any(mt2E(E2L) < 102)
+region SR_S_low_eMT2d
+  take preSL
+  select any(mt2E(E2L) >= 102)
+  select any(mt2E(E2L) < 105)
+region SR_S_low_eMT2e
+  take preSL
+  select any(mt2E(E2L) >= 105)
+  select any(mt2E(E2L) < 110)
+region SR_S_low_eMT2f
+  take preSL
+  select any(mt2E(E2L) >= 110)
+  select any(mt2E(E2L) < 120)
+region SR_S_low_eMT2g
+  take preSL
+  select any(mt2E(E2L) >= 120)
+  select any(mt2E(E2L) < 130)
+region SR_S_low_eMT2h
+  take preSL
+  select any(mt2E(E2L) >= 130)
+  select any(mt2E(E2L) < 140)
+
+# ---- VBF SRs: declared in the C++ but never accepted ----
+region SR_VBF_high_eMLLa
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_eMLLb
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_eMLLc
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_eMLLd
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_eMLLe
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_eMLLf
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_eMLLg
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_low_eMLLa
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_low_eMLLb
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_low_eMLLc
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_low_eMLLd
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_low_eMLLe
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_low_eMLLf
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_low_eMLLg
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_iMLLa
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_iMLLb
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_iMLLc
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_iMLLd
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_iMLLe
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_iMLLf
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_high_iMLLg
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_iMLLa
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_iMLLb
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_iMLLc
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_iMLLd
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_iMLLe
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_iMLLf
+  select 0 == 1  # never accepted in the C++
+region SR_VBF_iMLLg
+  select 0 == 1  # never accepted in the C++

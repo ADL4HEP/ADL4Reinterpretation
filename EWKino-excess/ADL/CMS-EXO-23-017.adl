@@ -1,0 +1,153 @@
+# CMS-EXO-23-017 (CMS-PAS-EXO-23-017, 25 April 2025)
+# Search for new physics with compressed mass spectra in final states with soft leptons
+# and missing transverse energy in pp collisions at sqrt(s) = 13 TeV, up to 139 fb-1
+# Written from the PAS text (Sections 2-4) and Table 1. Prompt signal regions only.
+# Detector-level efficiencies (low-pT electron ID, IP3D cuts) are not modelled.
+#
+# MET conventions (PAS Section 2):
+#   MET     = raw pTmiss (negative vector sum of all PF candidates)
+#   METcorr = pTmiss corrected for the presence of muons, to match the trigger
+#             (muons treated as invisible: METcorr = METLV + sum of muon pT vectors).
+#   The PAS denotes METcorr simply as pTmiss. All SR binning is in METcorr.
+
+#info analysis
+#  title "Search for new physics with compressed mass spectra in final states with soft leptons and missing transverse energy"
+#  experiment CMS
+#  id EXO-23-017
+#  sqrtS 13.0
+#  lumi 139
+
+# ---- objects (PAS Section 2) ----
+# electrons: PF electrons pT > 3 GeV plus low-pT electrons 1-3 GeV, |eta| < 2.5, pT < 30
+object electrons
+  take Electron
+  select Pt(Electron) [] 1 30
+  select abs(Eta(Electron)) < 2.5
+  select absIso(Electron) < 5
+
+# muons: pT > 3.5 GeV, |eta| < 2.4, pT < 30, PFIso_abs < 5 GeV, PFIso_rel < 0.5
+# (same muon selection as CMS-SUS-18-004; block copied from its ADL)
+object muons
+  take Muon
+  select Pt(Muon) [] 3.5 30
+  select abs(Eta(Muon)) < 2.4
+  select absIso(Muon) < 5
+  select absIso(Muon) / pT(Muon) < 0.5
+  select applyHM( muoneff( Pt(Muon), absEta(Muon)) == 1)
+
+object leptons : Union(electrons, muons)
+
+object jets
+  take Jet
+  select Pt(Jet) > 25
+  select abs(Eta(Jet)) < 2.4
+
+# medium DeepJet b tag
+object bjets
+  take jets
+  select BTag(jets) == 1
+
+# ---- event variables ----
+define dilepton = leptons[0] leptons[1]
+define HT = fHT(jets)
+define METcorr = METLV[0] + muons[0] + muons[1]
+define MTl1 = sqrt( 2*Pt(leptons[0]) * MET*(1-cos( Phi(METLV[0]) - Phi(leptons[0]) )))
+define MTl2 = sqrt( 2*Pt(leptons[1]) * MET*(1-cos( Phi(METLV[0]) - Phi(leptons[1]) )))
+define dphil1 = dPhi(leptons[0], METLV[0])
+define dphil2 = dPhi(leptons[1], METLV[0])
+define drll = dR(leptons[0], leptons[1])
+
+# ---- common 2-lepton selection (Table 1, columns "Prompt mumu low" and "Prompt mumu/ee higher") ----
+region presel2l
+  select Size(leptons) == 2
+  select q(leptons[0]) * q(leptons[1]) == -1
+  select abs(PDGID(leptons[0])) == abs(PDGID(leptons[1]))
+  select m(dilepton) ][ 3 3.2
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select MTl1 < 70 and MTl2 < 70
+  select HT > 100
+  select pt(METcorr) / HT [] 0.6667 1.4
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0]) [] 0 160
+  select pT(leptons[1]) > 0.6 + 0.25 * m(dilepton)
+  select abs(dphil1) < 1.5 and abs(dphil2) < 1.5
+  # leading-jet "tight lepton veto" not modelled
+
+# low pTmiss: dimuon only, muon pT in (5, 30), m in (4, 50), raw and corrected MET > 125
+region SR2muLowMET
+  presel2l
+  select Size(muons) == 2
+  select pT(leptons[0]) [] 5 30
+  select pT(leptons[1]) [] 5 30
+  select m(dilepton) [] 4 50
+  select MET > 125
+  select pt(METcorr) >= 125 and pt(METcorr) < 200
+
+# higher pTmiss: e (mu) pT in (1 (3.5), 30), m in (0.1, 50), dR > 0.05
+region presel2lhigh
+  presel2l
+  select m(dilepton) [] 0.1 50
+  select drll > 0.05
+
+region SR2muMedMET
+  presel2lhigh
+  select Size(muons) == 2
+  select pt(METcorr) >= 200 and pt(METcorr) < 240
+
+region SR2muHighMET
+  presel2lhigh
+  select Size(muons) == 2
+  select pt(METcorr) >= 240 and pt(METcorr) < 290
+
+region SR2muUltraMET
+  presel2lhigh
+  select Size(muons) == 2
+  select pt(METcorr) >= 290
+
+region SR2eMedMET
+  presel2lhigh
+  select Size(electrons) == 2
+  select Size(muons) == 0
+  select pt(METcorr) >= 200 and pt(METcorr) < 240
+
+region SR2eHighMET
+  presel2lhigh
+  select Size(electrons) == 2
+  select Size(muons) == 0
+  select pt(METcorr) >= 240 and pt(METcorr) < 290
+
+region SR2eUltraMET
+  presel2lhigh
+  select Size(electrons) == 2
+  select Size(muons) == 0
+  select pt(METcorr) >= 290
+
+# ---- 3 leptons (Table 1, columns "Prompt 3l") ----
+# m_SFOS^min, m_SFAS^max and pT(l3) > 0.6 + 0.25 m_SFOS^min are approximated by the
+# first two leptons below; they act only as extra cuts.
+region presel3l
+  select Size(leptons) == 3
+  select q(leptons[0]) * q(leptons[1]) == -1
+  select abs(PDGID(leptons[0])) == abs(PDGID(leptons[1]))
+  select m(dilepton) ][ 3 3.2
+  select m(dilepton) ][ 9 10.5
+  select HT > 100
+  select Size(bjets) == 0
+  select pT(leptons[2]) > 0.6 + 0.25 * m(dilepton)
+
+region SR3lLowMET
+  presel3l
+  select pT(leptons[0]) [] 5 30
+  select pT(leptons[1]) [] 5 30
+  select pT(leptons[2]) [] 5 30
+  select m(dilepton) [] 4 50
+  select Size(muons) >= 2
+  select MET > 125
+  select pt(METcorr) >= 125 and pt(METcorr) < 200
+
+region SR3lHighMET
+  presel3l
+  select m(dilepton) [] 0.1 50
+  select drll > 0.05
+  select pt(METcorr) >= 200

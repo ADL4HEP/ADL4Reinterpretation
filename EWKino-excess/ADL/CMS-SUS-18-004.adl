@@ -1,0 +1,436 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+object electrons
+  take Electron
+  select Pt(Electron) [] 5 30
+  select abs(Eta(Electron)) < 2.5
+  select absIso(Electron) < 5
+  select absIso(Electron) / pT(Electron) < 0.5
+  select applyHM( eleeff( Pt(Electron), absEta(Electron)) == 1)
+
+
+
+object muons
+  take Muon
+  select Pt(Muon) [] 3.5 30
+  select abs(Eta(Muon)) < 2.4
+  select absIso(Muon) < 5
+  select absIso(Muon) / pT(Muon) < 0.5
+  select applyHM( muoneff( Pt(Muon), absEta(Muon)) == 1)
+
+
+
+object leptons : Union(electrons, muons)
+
+
+object jets
+  take Jet
+  select Pt(Jet) > 25
+  select abs(Eta(Jet)) < 2.4
+
+object bjets
+  take jets
+  select abs(flavor(jets)) == 5
+  select applyHM( btagdeepCSVmedium( Pt(jets) ) == 1)
+
+object SignalLeptonsMin: Union(electrons, muons)
+object SignalLeptonsMax: Union(electrons, muons)
+
+define lepAMin : SignalLeptonsMin[-3]
+define lepBMin : SignalLeptonsMin[-3]
+define lepCMin : SignalLeptonsMin[-4]
+
+define lepAMax : SignalLeptonsMax[-5]
+define lepBMax : SignalLeptonsMax[-5]
+define lepCMax : SignalLeptonsMax[-6]
+
+define SFOSMin : lepAMin lepBMin
+define SFOSMax : lepAMax lepBMax
+
+
+define chisfosminmass = m(SFOSMin) + 10000000*abs(PDGID(lepAMin)+PDGID(lepBMin)) + 0*q(lepCMin)
+
+define chisfosmaxmass = m(SFOSMax) + 10000000*abs(PDGID(lepAMax)+PDGID(lepBMax)) + 0*q(lepCMax)
+
+
+
+
+
+
+define dilepton = leptons[0] leptons[1]
+define MTl1 = sqrt( 2*Pt(leptons[0]) * MET*(1-cos( Phi(METLV[0]) - Phi(leptons[0]) )))
+define MTl2 = sqrt( 2*Pt(leptons[1]) * MET*(1-cos( Phi(METLV[0]) - Phi(leptons[1]) )))
+define HT = fHT(jets)
+define METcorr = METLV[0] + muons[0] + muons[1]
+define mindR = dR(leptons[-1],leptons[-2])
+
+
+
+
+
+
+region twolEwkLowMet
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) [] 4 50
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METLV[0]) > 125 and pt(METcorr) >= 125 and pt(METcorr) < 200
+  select q(leptons[0]) * q(leptons[1]) == -1
+  select pT(leptons[0]) [] 5 30
+
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select MTl1 < 70 and MTl2 < 70
+  select Size(electrons) == 2 or Size(muons) == 2
+  select Size(muons) == 2
+  select pT(leptons[1]) [] 5 30
+
+region twolEwkMedMetee
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 200 and pt(METcorr) < 240
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select MTl1 < 70 and MTl2 < 70
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(electrons) == 2
+  select Size(muons) == 0
+
+region twolEwkMedMetmm
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 200 and pt(METcorr) < 240
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select MTl1 < 70 and MTl2 < 70
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(muons) == 2
+
+region twolEwkHighMetee
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 240 and pt(METcorr) < 290
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select MTl1 < 70 and MTl2 < 70
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(electrons) == 2
+  select Size(muons) == 0
+
+region twolEwkHighMetmm
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 240 and pt(METcorr) < 290
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select MTl1 < 70 and MTl2 < 70
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(muons) == 2
+
+region twolEwkUltraMetee
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 290
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select MTl1 < 70 and MTl2 < 70
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(electrons) == 2
+  select Size(muons) == 0
+
+region twolEwkUltraMetmm
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 290
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select MTl1 < 70 and MTl2 < 70
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(muons) == 2
+
+region threelEwkLowMet
+  select ALL
+  select Size(leptons) == 3
+  select Size(SignalLeptonsMin) == 3
+  select Size(SignalLeptonsMax) == 3
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select abs(PDGID(leptons[2])) == 13 ? pt(leptons[2]) > 3.5 : pt(leptons[2]) > 5
+  select m(dilepton) ][ 9 10.5
+  select HT > 100
+  select pt(METLV[0]) > 125 and pt(METcorr) >= 125 and pt(METcorr) < 200
+  select chisfosminmass ~= 0
+  select chisfosminmass < 10000
+  select chisfosminmass [] 4 50
+  select pt(leptons[0]) [] 5 30
+
+  select Size(bjets) == 0
+  select pt(leptons[2]) > 5
+  select size(muons) == 2
+  select chisfosmaxmass ~= 10000
+  select chisfosmaxmass < 60
+
+region threelEwkMedMet
+  select ALL
+  select Size(leptons) == 3
+  select Size(SignalLeptonsMin) == 3
+  select Size(SignalLeptonsMax) == 3
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select abs(PDGID(leptons[2])) == 13 ? pt(leptons[2]) > 3.5 : pt(leptons[2]) > 5
+  select m(dilepton) ][ 9 10.5
+  select HT > 100
+  select pt(METcorr) >= 200 and pt(METcorr) < 240
+  select chisfosminmass ~= 0
+  select chisfosminmass < 10000
+
+
+  select Size(bjets) == 0
+  select chisfosminmass [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select mindR ~= 0
+  select mindR > 0.3
+  select pt(leptons[1]) < 30
+
+region twolColLowMet
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) [] 4 50
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METLV[0]) > 125 and pt(METcorr) >= 125 and pt(METcorr) < 200
+  select q(leptons[0]) * q(leptons[1]) == -1
+  select pT(leptons[0]) [] 5 30
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select Size(muons) == 2
+  select pT(leptons[1]) [] 5 30
+
+region twolColMedMetee
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 200 and pt(METcorr) < 240
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(electrons) == 2
+  select Size(muons) == 0
+
+region twolColMedMetmm
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 200 and pt(METcorr) < 240
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(muons) == 2
+
+region twolColHighMetee
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 290 and pt(METcorr) < 340
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(electrons) == 2
+  select Size(muons) == 0
+
+region twolColHighMetmm
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 290 and pt(METcorr) < 340
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(muons) == 2
+
+region twolColUltraMetee
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 340
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(electrons) == 2
+  select Size(muons) == 0
+
+region twolColUltraMetmm
+  select ALL
+  select Size(leptons) == 2
+  select abs(PDGID(leptons[1])) == 13 ? pt(leptons[1]) > 3.5 : pt(leptons[1]) > 5
+  select m(dilepton) ][ 9 10.5
+  select pT(dilepton) > 3
+  select Size(jets) >= 1
+  select MET / HT [] 0.6667 1.4
+  select HT > 100
+  select pt(METcorr) >= 340
+  select q(leptons[0]) * q(leptons[1]) == -1
+
+  select Size(bjets) == 0
+  reject fMTauTau(leptons[0], leptons[1], METLV[0] ) [] 0 160
+  select m(dilepton) [] 1 50
+  select m(dilepton) ][ 3 3.2
+  select pt(leptons[1]) < 30
+  select mindR ~= 0
+  select mindR > 0.3
+  select Size(muons) == 2

@@ -1,0 +1,255 @@
+info analysis
+  title ATLAS SUSY-2016-25: compressed-spectrum dilepton + jets + MET (SimpleAnalysis EwkCompressed2016)
+  experiment ATLAS
+  id SUSY-2016-25
+  sqrtS 13.0
+
+info adl
+  inputformat SimpleAnalysis AnalysisEvent (collections: electrons, muons, jets, MET)
+
+# Converted from simple-analysis ANA-SUSY-2016-25.cxx (EwkCompressed2016)
+# Region names = accept() names. Flags are input attributes, NOT proposals.
+
+# ---- baseline objects ----
+object baseEle0
+  take electrons
+  select pt >= 4.5
+  select abs(eta) < 2.47
+  select EVeryLooseLH == 1
+
+object baseMuo0
+  take muons
+  select pt >= 4
+  select abs(eta) < 2.5
+  select MuMedium == 1
+
+object preJet
+  take jets
+  select pt >= 20
+  select abs(eta) < 2.8
+
+# countObjects(preJets, 20, 4.5, NOT(LooseBadJet)) nonzero -> return (the 4.5 eta cut is implied)
+object badJet
+  take preJet
+  select LooseBadJet == 0
+
+# ---- overlap removal (C++ order) ----
+# jets within 0.2 of an electron; only jets NOT b-tagged (85%) are removed
+object jetOR1
+  take preJet
+  reject BTag85MV2c10 == 0 and any(dR(this, baseEle0) < 0.2)
+
+# electrons within 0.4 of a jet
+object eleOR1
+  take baseEle0
+  reject any(dR(this, jetOR1) < 0.4)
+
+# electrons within 0.01 of a muon
+object eleOR2
+  take eleOR1
+  reject any(dR(this, baseMuo0) < 0.01)
+
+# jets with < 3 tracks removed within 0.4 of a muon
+object jetOR2
+  take jetOR1
+  reject LessThan3Tracks == 1 and any(dR(this, baseMuo0) < 0.4)
+
+# muons within 0.4 of a jet
+object muoOR1
+  take baseMuo0
+  reject any(dR(this, jetOR2) < 0.4)
+
+# ---- signal objects ----
+object sigJet
+  take jetOR2
+  select pt >= 30
+  select abs(eta) < 2.8
+  select JVT50Jet == 1
+
+object sigBjet
+  take sigJet
+  select pt >= 30
+  select abs(eta) < 2.5
+  select BTag85MV2c10 == 1
+
+object sigEle
+  take eleOR2
+  select pt >= 4.5
+  select abs(eta) < 2.47
+  select ETightLH == 1
+  select ED0Sigma5 == 1
+  select EZ05mm == 1
+  select EIsoGradientLoose == 1
+
+object sigMuo
+  take muoOR1
+  select pt >= 4
+  select abs(eta) < 2.5
+  select MuD0Sigma3 == 1
+  select MuZ05mm == 1
+  select MuIsoFixedCutTightTrackOnly == 1
+
+# baseLeptons = baseElectrons + baseMuons (SA sorts by pt)
+object baseLep
+  take sort(union(eleOR2, muoOR1), pt, descend)
+
+# sumObjectsPt(baseLeptons, 999, 4): only leptons with pt > 4
+object lepPt4
+  take baseLep
+  select pt > 4
+
+object sigLep
+  take sort(union(sigEle, sigMuo), pt, descend)
+
+# ---- event variables ----
+define metOverHtLep = pt(MET) / sum(pt(lepPt4))
+define mll = mass(baseLep[0] + baseLep[1])
+define drll = dR(baseLep[0], baseLep[1])
+# calcMT(lep0, MET)
+define mt = sqrt(2*pt(baseLep[0])*pt(MET)*(1 - cos(dphi(baseLep[0], MET))))
+# ADL-PROPOSAL[MT2]: mT2(a, b, MET, mInv): asymmetric MT2 of visible a, b and MET; mInv = 0 for calcMT2; reason: no MT2 function in ADL
+# calcAMT2(lep0, lep1, MET, 100, 100): both invisible masses 100 GeV
+define mt2 = mT2(baseLep[0], baseLep[1], MET, 100)
+
+# calcMTauTau(lep0, lep1, MET) in spec arithmetic (Minkowski dot, xi solution)
+define tPx0 = pt(baseLep[0])*cos(phi(baseLep[0]))
+define tPy0 = pt(baseLep[0])*sin(phi(baseLep[0]))
+define tPz0 = pt(baseLep[0])*((2.718281828459045^(2*eta(baseLep[0]))) - 1) / (2*(2.718281828459045^eta(baseLep[0])))
+define tE0 = E(baseLep[0])
+define tPx1 = pt(baseLep[1])*cos(phi(baseLep[1]))
+define tPy1 = pt(baseLep[1])*sin(phi(baseLep[1]))
+define tPz1 = pt(baseLep[1])*((2.718281828459045^(2*eta(baseLep[1]))) - 1) / (2*(2.718281828459045^eta(baseLep[1])))
+define tE1 = E(baseLep[1])
+define tMx = pt(MET)*cos(phi(MET))
+define tMy = pt(MET)*sin(phi(MET))
+define tDet = tPx0*tPy1 - tPy0*tPx1
+define tXi1 = (tMx*tPy1 - tPx1*tMy) / tDet
+define tXi2 = (tMy*tPx0 - tPy0*tMx) / tDet
+define tDot = tE0*tE1 - (tPx0*tPx1 + tPy0*tPy1 + tPz0*tPz1)
+# MTauTau = sign(MSq)*sqrt|MSq|, so MTauTau < 0 or > 160 <=> MSq < 0 or MSq > 160^2
+define MSqTauTau = (1 + tXi1)*(1 + tXi2)*2*tDot
+
+# ---- regions ----
+# Early returns and common cuts of the C++ (shared by all SRs)
+region presel
+  select size(badJet) == 0
+  select size(baseLep) == 2
+  select not (susyProcess == 206 or susyProcess == 207)
+  select size(sigJet) >= 1
+  select size(sigBjet) == 0
+  select pt(MET) > 200
+  select pt(sigJet[0]) > 100
+  select abs(dphi(sigJet[0], MET)) > 2.0
+  select min(abs(dphi(sigJet, MET))) > 0.4
+  select size(sigLep) == 2
+  select charge(baseLep[0]) + charge(baseLep[1]) == 0
+  select abs(pdgId(baseLep[0])) == abs(pdgId(baseLep[1]))
+  select pt(baseLep[0]) > 5
+  select MSqTauTau < 0 or MSqTauTau > 25600
+  select mll > 1
+  select mll < 60
+  select mll < 3 or mll > 3.2
+  select drll > 0.05
+
+# keep_SRMLL extra cuts: metOverHtLep > max(5, 15 - 2 mll), drll < 2.0, mt < 70
+region keepMLL
+  take presel
+  select metOverHtLep > 5
+  select metOverHtLep > 15 - 2*mll
+  select drll < 2.0
+  select mt < 70
+
+# keep_SRMT2 extra cut: metOverHtLep > max(3, 15 - 2 (mt2 - 100))
+region keepMT2
+  take presel
+  select metOverHtLep > 3
+  select metOverHtLep > 15 - 2*(mt2 - 100)
+
+# Inclusive mll regions
+region SRSF_iMLLa
+  take keepMLL
+  select mll < 3
+
+region SRSF_iMLLb
+  take keepMLL
+  select mll < 5
+
+region SRSF_iMLLc
+  take keepMLL
+  select mll < 10
+
+region SRSF_iMLLd
+  take keepMLL
+  select mll < 20
+
+region SRSF_iMLLe
+  take keepMLL
+  select mll < 30
+
+region SRSF_iMLLf
+  take keepMLL
+  select mll < 40
+
+region SRSF_iMLLg
+  take keepMLL
+  select mll < 60
+
+# Exclusive mll regions (else-if chain)
+region SRSF_eMLLa
+  take keepMLL
+  select mll < 3
+
+region SRSF_eMLLb
+  take keepMLL
+  select mll >= 3
+  select mll < 5
+
+region SRSF_eMLLc
+  take keepMLL
+  select mll >= 5
+  select mll < 10
+
+region SRSF_eMLLd
+  take keepMLL
+  select mll >= 10
+  select mll < 20
+
+region SRSF_eMLLe
+  take keepMLL
+  select mll >= 20
+  select mll < 30
+
+region SRSF_eMLLf
+  take keepMLL
+  select mll >= 30
+  select mll < 40
+
+region SRSF_eMLLg
+  take keepMLL
+  select mll >= 40
+  select mll < 60
+
+# Inclusive mT2 regions
+region SRSF_iMT2a
+  take keepMT2
+  select mt2 < 102
+
+region SRSF_iMT2b
+  take keepMT2
+  select mt2 < 105
+
+region SRSF_iMT2c
+  take keepMT2
+  select mt2 < 110
+
+region SRSF_iMT2d
+  take keepMT2
+  select mt2 < 120
+
+region SRSF_iMT2e
+  take keepMT2
+  select mt2 < 130
+
+region SRSF_iMT2f
+  take keepMT2
+  select mt2 >= 100
