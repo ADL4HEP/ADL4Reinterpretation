@@ -1,0 +1,40 @@
+
+=== VLLmu doublet 600 GeV  (histoOut-v9D600l10.root)
+region                 Table 8 ATLAS ntuple       Delphes v9    vs T8 vs ntuple
+2LOS llHH        83.90 ±  3.80        88.08    89.56 ±  1.38    +6.7%     +1.7%
+2LOS llHV       167.90 ±  8.10       175.60   178.69 ±  1.94    +6.4%     +1.8%
+2LOS llVV       305.00 ± 14.00       322.41   357.04 ±  2.75   +17.1%    +10.7%
+2LOS lvHW        66.50 ±  2.90        68.78    65.56 ±  1.18    -1.4%     -4.7%
+2LOS lvWZ       150.80 ±  6.20       158.14   182.26 ±  1.96   +20.9%    +15.3%
+3L llHH+HW       51.20 ±  2.30        52.23    59.75 ±  1.12   +16.7%    +14.4%
+3L llHV+VV       81.40 ±  3.40        83.84   108.02 ±  1.51   +32.7%    +28.8%
+3L lvHV          58.00 ±  2.60        59.29    78.65 ±  1.29   +35.6%    +32.7%
+4L 1OSSF          8.88 ±  0.40         9.14    10.84 ±  0.48   +22.0%    +18.6%
+4L 2OSSF         32.90 ±  1.40        33.72    35.77 ±  0.87    +8.7%     +6.1%
+2LOS SM-like                         140.48   190.39 ±  2.01             +35.5%
+2LOS presel                          953.49  1063.49 ±  4.74             +11.5%
+3L Bkg-like                           36.36    53.75 ±  1.07             +47.8%
+3L presel                            231.72   300.17 ±  2.52             +29.5%
+2LOS share of presel [%] (llHH llHV llVV lvHW lvWZ SM): Delphes 8.4 16.8 33.6 6.2 17.1 17.9 | ATLAS 9.2 18.4 33.8 7.2 16.6 14.7
+3L share of presel [%] (llHH+HW llHV+VV lvHV Bkg):     Delphes 19.9 36.0 26.2 17.9 | ATLAS 22.5 36.2 25.6 15.7
+3L share of the 3 SRs [%]:                              Delphes 24.2 43.8 31.9 | Table 8 26.9 42.7 30.4
+
+=== VLLmu singlet 200 GeV  (histoOut-v9S200l10.root)
+region                 Table 8 ATLAS ntuple       Delphes v9    vs T8 vs ntuple
+2LOS llHH        95.60 ±  4.70       102.94    86.96 ±  3.55    -9.0%    -15.5%
+2LOS llHV       135.10 ±  6.90       139.24   133.84 ±  4.40    -0.9%     -3.9%
+2LOS llVV       199.00 ± 12.00       204.37   230.06 ±  5.77   +15.6%    +12.6%
+2LOS lvHW        51.10 ±  1.90        51.66    47.31 ±  2.62    -7.4%     -8.4%
+2LOS lvWZ       178.30 ±  4.70       188.11   194.03 ±  5.30    +8.8%     +3.1%
+3L llHH+HW        6.34 ±  0.44         5.89     8.39 ±  1.10   +32.4%    +42.5%
+3L llHV+VV       18.72 ±  0.78        19.29    31.11 ±  2.12   +66.2%    +61.3%
+3L lvHV           5.85 ±  0.28         5.89     9.98 ±  1.20   +70.7%    +69.5%
+4L 1OSSF          2.96 ±  0.17         2.84     3.18 ±  0.68    +7.5%    +12.1%
+4L 2OSSF         55.80 ±  1.20        59.76    53.83 ±  2.79    -3.5%     -9.9%
+2LOS SM-like                         339.38   377.07 ±  7.39             +11.1%
+2LOS presel                         1025.70  1069.27 ± 12.44              +4.2%
+3L Bkg-like                           28.11    51.80 ±  2.74             +84.3%
+3L presel                             59.17   101.28 ±  3.83             +71.2%
+2LOS share of presel [%] (llHH llHV llVV lvHW lvWZ SM): Delphes 8.1 12.5 21.5 4.4 18.1 35.3 | ATLAS 10.0 13.6 19.9 5.0 18.3 33.1
+3L share of presel [%] (llHH+HW llHV+VV lvHV Bkg):     Delphes 8.3 30.7 9.9 51.1 | ATLAS 10.0 32.6 10.0 47.5
+3L share of the 3 SRs [%]:                              Delphes 17.0 62.9 20.2 | Table 8 20.5 60.6 18.9
