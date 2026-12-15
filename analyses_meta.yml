@@ -49,6 +49,31 @@ auxiliary_suffixes:
 
 analyses:
 
+  ATLAS-EXOT-2021-31:
+    inspire_id:
+    signature_type: prompt
+    pretty_name: "2-4 leptons, muon channel (NN-based SRs)"
+    notes: >-
+      Implements the vector-like muon signal regions (2LOS, 3L, 4L). Signal
+      regions use the ATLAS networks model_1.onnx and model_1_3l.onnx through
+      the ADL OME() function, shipped alongside the ADL. Replace ONNX_DIR in
+      the ADL with their absolute location before running.
+
+  ATLAS-SUSY-2015-06:
+    inspire_id: 1458270
+    signature_type: prompt
+    pretty_name: 0 lepton + 2-6 jets + MET
+
+  ATLAS-SUSY-2016-07:
+    inspire_id:
+    signature_type: prompt
+    pretty_name: 0 lepton + 2-6 jets + MET
+
+  ATLAS-SUSY-2018-09:
+    inspire_id: 1754675
+    signature_type: prompt
+    pretty_name: ">=2 same-sign leptons or >=3 leptons + jets"
+
   ATLAS-SUSY-2018-10:
     inspire_id: 1839446
     # ADL title is missing a comma vs the published one; use the published form.
@@ -56,6 +81,11 @@ analyses:
     signature_type: prompt
     pretty_name: 1 lepton + jets + MET
     # The ADL file carries the arXiv number and DOI already.
+
+  ATLAS-SUSY-2018-22:
+    inspire_id: 1827025
+    signature_type: prompt
+    pretty_name: 0 lepton + 2-6 jets + MET (BDT regions not included)
 
   ATLAS-SUSY-2018-30:
     inspire_id: 2182381
