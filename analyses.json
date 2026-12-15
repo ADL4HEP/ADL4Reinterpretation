@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "tool": "ADL/CutLang",
   "version": "2.15.1",
-  "date_created": "2026-12-07T12:03:35+00:00",
+  "date_created": "2026-12-15T10:43:56+00:00",
   "implementations_description": "Simplified implementation in ADL (Analysis Description Language) for event input in the Delphes detector simulation format. Directly executable on Delphes events with the CutLang runtime interpreter.",
   "link_types": [
     "main_url",
@@ -18,6 +18,70 @@
   },
   "analyses": [
     {
+      "inspire_id": 2847252,
+      "ana_id": "ATLAS-EXOT-2021-31",
+      "implementations": [
+        {
+          "name": "ATLAS-EXOT-2021-31_Delphes",
+          "path": "ATLAS-EXOT-2021-31"
+        }
+      ],
+      "pretty_name": "2-4 leptons, muon channel (NN-based SRs)",
+      "signature_type": "prompt",
+      "publication_doi": "10.1007/JHEP05(2025)075",
+      "arXiv_id": "2411.07143",
+      "title": "Search for vector-like leptons coupling to first- and second-generation Standard Model leptons in pp collisions at sqrt(s) = 13 TeV with the ATLAS detector",
+      "experiment": "ATLAS"
+    },
+    {
+      "inspire_id": 1458270,
+      "ana_id": "ATLAS-SUSY-2015-06",
+      "implementations": [
+        {
+          "name": "ATLAS-SUSY-2015-06_Delphes",
+          "path": "ATLAS-SUSY-2015-06"
+        }
+      ],
+      "pretty_name": "0 lepton + 2-6 jets + MET",
+      "signature_type": "prompt",
+      "publication_doi": "10.1140/epjc/s10052-016-4184-8",
+      "arXiv_id": "1605.03814",
+      "title": "Search for squarks and gluinos in final states with jets and missing transverse momentum at sqrt(s) = 13 TeV with the ATLAS detector",
+      "experiment": "ATLAS"
+    },
+    {
+      "inspire_id": 1641270,
+      "ana_id": "ATLAS-SUSY-2016-07",
+      "implementations": [
+        {
+          "name": "ATLAS-SUSY-2016-07_Delphes",
+          "path": "ATLAS-SUSY-2016-07"
+        }
+      ],
+      "pretty_name": "0 lepton + 2-6 jets + MET",
+      "signature_type": "prompt",
+      "publication_doi": "10.1103/PhysRevD.97.112001",
+      "arXiv_id": "1712.02332",
+      "title": "Search for squarks and gluinos in final states with jets and missing transverse momentum using 36 fb-1 of sqrt(s) = 13 TeV pp collision data with the ATLAS detector",
+      "experiment": "ATLAS"
+    },
+    {
+      "inspire_id": 1754675,
+      "ana_id": "ATLAS-SUSY-2018-09",
+      "implementations": [
+        {
+          "name": "ATLAS-SUSY-2018-09_Delphes",
+          "path": "ATLAS-SUSY-2018-09"
+        }
+      ],
+      "pretty_name": ">=2 same-sign leptons or >=3 leptons + jets",
+      "signature_type": "prompt",
+      "publication_doi": "10.1007/JHEP06(2020)046",
+      "arXiv_id": "1909.08457",
+      "title": "Search for squarks and gluinos in final states with same-sign leptons and jets using 139 fb-1 of data collected with the ATLAS detector",
+      "experiment": "ATLAS"
+    },
+    {
       "inspire_id": 1839446,
       "ana_id": "ATLAS-SUSY-2018-10",
       "implementations": [
@@ -31,6 +95,22 @@
       "publication_doi": "10.1140/epjc/s10052-021-09344-w",
       "arXiv_id": "2101.01629",
       "title": "Search for squarks and gluinos in final states with one isolated lepton, jets, and missing transverse momentum at sqrt(s) = 13 TeV with the ATLAS detector",
+      "experiment": "ATLAS"
+    },
+    {
+      "inspire_id": 1827025,
+      "ana_id": "ATLAS-SUSY-2018-22",
+      "implementations": [
+        {
+          "name": "ATLAS-SUSY-2018-22_Delphes",
+          "path": "ATLAS-SUSY-2018-22"
+        }
+      ],
+      "pretty_name": "0 lepton + 2-6 jets + MET (BDT regions not included)",
+      "signature_type": "prompt",
+      "publication_doi": "10.1007/JHEP02(2021)143",
+      "arXiv_id": "2010.14293",
+      "title": "Search for squarks and gluinos in final states with jets and missing transverse momentum using 139 fb-1 of sqrt(s) = 13 TeV pp collision data with the ATLAS detector",
       "experiment": "ATLAS"
     },
     {

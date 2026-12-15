@@ -50,7 +50,7 @@ auxiliary_suffixes:
 analyses:
 
   ATLAS-EXOT-2021-31:
-    inspire_id:
+    inspire_id: 2847252
     signature_type: prompt
     pretty_name: "2-4 leptons, muon channel (NN-based SRs)"
     notes: >-
@@ -65,7 +65,7 @@ analyses:
     pretty_name: 0 lepton + 2-6 jets + MET
 
   ATLAS-SUSY-2016-07:
-    inspire_id:
+    inspire_id: 1641270
     signature_type: prompt
     pretty_name: 0 lepton + 2-6 jets + MET
 
