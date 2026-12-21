@@ -1,0 +1,24 @@
+Cutflow Comparison TT_directCC_600_593
+
+Signal: stop pair, stop -> c + neutralino1, m(stop) = 600 GeV, m(neutralino1) = 593 GeV
+Reference: ATLAS-EXOT-2018-06 (arXiv:2102.10874) cutflow, 8857 events before selection
+CL: ADL/CutLang (weighted events, efficiency w.r.t. 8857), Paper: ATLAS
+Error: (CL - Paper) / Paper of the efficiency, in %
+
+====== Exclusive MET regions after the preselection:
+
+    Region            Selection :        CL   CL[%]    Paper Paper[%]    Error
+       EM0      200 < MET < 250 :    956.71   10.80      968   10.93    -1.19
+       EM1      250 < MET < 300 :    814.14    9.19      804    9.08     1.21
+       EM2      300 < MET < 350 :    630.26    7.12      662    7.48    -4.81
+       EM3      350 < MET < 400 :    461.08    5.21      493    5.57    -6.46
+       EM4      400 < MET < 500 :    611.20    6.90      640    7.23    -4.56
+       EM5      500 < MET < 600 :    335.58    3.79      379    4.28   -11.45
+       EM6      600 < MET < 700 :    192.61    2.17      222    2.50   -13.20
+       EM7      700 < MET < 800 :    105.64    1.19      112    1.27    -6.30
+       EM8      800 < MET < 900 :     63.15    0.71       64    0.72    -1.39
+       EM9     900 < MET < 1000 :     34.55    0.39       40    0.45   -13.33
+      EM10    1000 < MET < 1100 :     28.99    0.33       26    0.29    13.79
+      EM11    1100 < MET < 1200 :     16.68    0.19       12    0.13    46.15
+      EM12           MET > 1200 :     22.24    0.25       21    0.24     4.17
+     Total            MET > 200 :   4272.82   48.24     4443   50.16    -3.83
