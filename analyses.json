@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "tool": "ADL/CutLang",
   "version": "2.15.1",
-  "date_created": "2026-12-15T10:43:56+00:00",
+  "date_created": "2026-12-21T07:48:08+00:00",
   "implementations_description": "Simplified implementation in ADL (Analysis Description Language) for event input in the Delphes detector simulation format. Directly executable on Delphes events with the CutLang runtime interpreter.",
   "link_types": [
     "main_url",
@@ -17,6 +17,22 @@
     "arXiv": "https://arxiv.org/abs/{arXiv_id}"
   },
   "analyses": [
+    {
+      "inspire_id": 1847779,
+      "ana_id": "ATLAS-EXOT-2018-06",
+      "implementations": [
+        {
+          "name": "ATLAS-EXOT-2018-06_Delphes",
+          "path": "ATLAS-EXOT-2018-06"
+        }
+      ],
+      "pretty_name": "1 energetic jet + MET (monojet)",
+      "signature_type": "prompt",
+      "publication_doi": "10.1103/PhysRevD.103.112006",
+      "arXiv_id": "2102.10874",
+      "title": "Search for new phenomena in events with an energetic jet and missing transverse momentum in pp collisions at sqrt(s) = 13 TeV with the ATLAS detector",
+      "experiment": "ATLAS"
+    },
     {
       "inspire_id": 2847252,
       "ana_id": "ATLAS-EXOT-2021-31",
