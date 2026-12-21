@@ -1,0 +1,20 @@
+Cutflow comparison: ATLAS-SUSY-2018-22, gluino pair, g~ -> q q~ chi10, 1400 / 1000 GeV
+Generation: MadGraph5_aMC@NLO 3.5.7 + Pythia 8.312 (A14, NNPDF2.3LO), CKKW-L merging (scale m/4, max 500 GeV, up to 2 extra partons)
+            -> Delphes 3.5.1 (anti-kt R = 0.4) -> CutLang 2.16.0
+ATLAS: weighted yields for 139 fb^-1 from HEPData. CL = ADL/CutLang: N = W * npass / ngen,
+W = ATLAS weighted number of generated events. Eff = cut-by-cut efficiency N_i / N_(i-1) in %. r = CL / ATLAS.
+Generated MC events: ATLAS 60000, CL 43259. Weighted generated events W = 3948.
+Only regions where every row agrees within 5% (0.95 <= r <= 1.05) are listed.
+
+====== SR5j-1600
+cut                                                               ATLAS   eff%       CL   eff%     r r_eff
+Pre-selection: MET > 300 GeV, pT(j1) > 200 GeV, meff > 800 GeV     1787   45.3     1775   45.0  0.99  0.99
+jet multiplicity >= 2                                              1787    100     1773   99.9  0.99  1.00
+Cleaning cuts (lepton veto)                                        1766   98.8     1773    100  1.00  1.01
+jet multiplicity >= 5                                               815   46.1      814   45.9  1.00  0.99
+dphi(j1,j2,(j3), MET)min > 0.4                                      714   87.6      712   87.5  1.00  1.00
+dphi(j>3, MET)min > 0.2                                             634   88.8      629   88.3  0.99  0.99
+pT(j1) > 600 GeV                                                   62.2   9.81     62.3   9.92  1.00  1.01
+MET/sqrt(HT) > 16 GeV^1/2                                          34.5   55.5     35.4   56.8  1.03  1.02
+meff > 1600 GeV                                                    34.2   99.1     35.4    100  1.04  1.01
+

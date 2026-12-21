@@ -20,6 +20,10 @@ One mass point per model: the benchmark for which ATLAS published a cutflow. Eff
 | `ATLAS-SUSY-2018-22_ratio.png` | final yield / ATLAS, with CheckMATE |
 | `<model>_cutflow.png` | yield / ATLAS after every cut of each region, with CheckMATE |
 
+## CKKW-L samples
+
+[`CKKW-L/`](CKKW-L/) holds a second validation with samples generated with CKKW-L merging (MadGraph5_aMC@NLO 3.5.7, Pythia 8.312 with A14, Delphes 3.5.1, CutLang 2.16.0), compared directly with the ATLAS cutflows in HEPData. Only benchmark/region pairs that agree within 5% at every cut are included; see its README.
+
 ## Result
 
 7/10 regions within 20%, all intermediate rows within 16%. The largest deviations are the highest-meff tails, 2j-2800 (0.76) and 4j-3400 (1.56), where CheckMATE also has its largest (0.92, 0.94), and 6j-1000/6j-2200 (0.84), which arise at the MET/√HT cut.

@@ -1,0 +1,36 @@
+Cutflow comparison: ATLAS-SUSY-2018-22, gluino pair, g~ -> q q~ chi10, 1800 / 1000 GeV
+Generation: MadGraph5_aMC@NLO 3.5.7 + Pythia 8.312 (A14, NNPDF2.3LO), CKKW-L merging (scale m/4, max 500 GeV, up to 2 extra partons)
+            -> Delphes 3.5.1 (anti-kt R = 0.4) -> CutLang 2.16.0
+ATLAS: weighted yields for 139 fb^-1 from HEPData. CL = ADL/CutLang: N = W * npass / ngen,
+W = ATLAS weighted number of generated events. Eff = cut-by-cut efficiency N_i / N_(i-1) in %. r = CL / ATLAS.
+Generated MC events: ATLAS 60000, CL 45806. Weighted generated events W = 407.
+Only regions where every row agrees within 5% (0.95 <= r <= 1.05) are listed.
+
+====== SR4j-1000
+cut                                                               ATLAS   eff%       CL   eff%     r r_eff
+Pre-selection: MET > 300 GeV, pT(j1) > 200 GeV, meff > 800 GeV      315   77.4      320   78.6  1.02  1.02
+jet multiplicity >= 2                                               315    100      320    100  1.02  1.00
+Cleaning cuts (lepton veto)                                         311   98.7      320    100  1.03  1.01
+jet multiplicity >= 4                                               276   88.7      286   89.4  1.04  1.01
+dphi(j1,j2,(j3), MET)min > 0.4                                      241   87.3      249   87.1  1.03  1.00
+dphi(j>3, MET)min > 0.2                                             218   90.5      224   90.0  1.03  0.99
+pT(j4) > 100 GeV                                                    157   72.0      162   72.3  1.03  1.00
+|eta(j1..j4)| < 2.0                                                 144   91.7      148   91.1  1.02  0.99
+Aplanarity > 0.04                                                   107   74.3      110   74.5  1.03  1.00
+MET/sqrt(HT) > 16 GeV^1/2                                          55.4   51.8     55.8   50.7  1.01  0.98
+meff > 1000 GeV                                                    55.4    100     55.8    100  1.01  1.00
+
+====== SR4j-2200
+cut                                                               ATLAS   eff%       CL   eff%     r r_eff
+Pre-selection: MET > 300 GeV, pT(j1) > 200 GeV, meff > 800 GeV      315   77.4      320   78.6  1.02  1.02
+jet multiplicity >= 2                                               315    100      320    100  1.02  1.00
+Cleaning cuts (lepton veto)                                         311   98.7      320    100  1.03  1.01
+jet multiplicity >= 4                                               276   88.7      286   89.4  1.04  1.01
+dphi(j1,j2,(j3), MET)min > 0.4                                      241   87.3      249   87.1  1.03  1.00
+dphi(j>3, MET)min > 0.2                                             218   90.5      224   90.0  1.03  0.99
+pT(j4) > 100 GeV                                                    157   72.0      162   72.3  1.03  1.00
+|eta(j1..j4)| < 2.0                                                 144   91.7      148   91.1  1.02  0.99
+Aplanarity > 0.04                                                   107   74.3      110   74.5  1.03  1.00
+MET/sqrt(HT) > 16 GeV^1/2                                          55.4   51.8     55.8   50.7  1.01  0.98
+meff > 2200 GeV                                                    23.2   41.9     24.0   43.0  1.03  1.03
+
