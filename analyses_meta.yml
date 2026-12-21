@@ -49,6 +49,11 @@ auxiliary_suffixes:
 
 analyses:
 
+  ATLAS-EXOT-2018-06:
+    inspire_id: 1847779
+    signature_type: prompt
+    pretty_name: 1 energetic jet + MET (monojet)
+
   ATLAS-EXOT-2021-31:
     inspire_id: 2847252
     signature_type: prompt

@@ -10,7 +10,7 @@ it from:
 https://raw.githubusercontent.com/ADL4HEP/ADL4Reinterpretation/main/analyses.json
 ```
 
-It currently covers 10 analyses / 11 implementations. It is generated from the ADL
+It currently covers 11 analyses / 12 implementations. It is generated from the ADL
 files themselves, not written by hand.
 
 ## Files

@@ -1,0 +1,179 @@
+#info analysis
+#  experiment ATLAS
+#  title "Search for new phenomena in events with an energetic jet and missing transverse momentum in pp collisions at sqrt(s) = 13 TeV with the ATLAS detector"
+#  id ATLAS-EXOT-2018-06
+#  publication Phys. Rev. D 103 (2021) 112006
+#  sqrtS 13.0
+#  lumi 139
+#  arXiv 2102.10874
+#  hepdata https://www.hepdata.net/record/ins1847779
+#  doi https://doi.org/10.1103/PhysRevD.103.112006
+
+#info adl
+#  inputformat Delphes
+#  authors Ekin Yoruk
+
+object baseelectron
+  take ELE
+  select pT(ELE) > 7
+  select abs(eta(ELE)) < 2.47
+
+object basemuon
+  take MUO
+  select pT(MUO) > 7
+  select abs(eta(MUO)) < 2.5
+
+object basephoton
+  take PHO
+  select pT(PHO) > 10
+  select abs(eta(PHO)) < 2.37
+
+object basejet
+  take JET
+  select pT(JET) > 30
+  select abs(eta(JET)) < 2.8
+
+object electrons
+  take baseelectron
+  select dR(baseelectron, JET) > 0.4
+
+object muons
+  take basemuon
+  select dR(basemuon, JET) > 0.4
+
+object basetau
+  take TAU
+  select pT(TAU) > 20
+  select abs(eta(TAU)) < 2.5
+  select abs(eta(TAU)) < 1.37 or abs(eta(TAU)) > 1.52
+
+object taus
+  take basetau
+  select dR(basetau, ELE) > 0.2
+  select dR(basetau, MUO) > 0.2
+
+object photons
+  take basephoton
+  select dR(basephoton, ELE) > 0.4
+  select dR(basephoton, MUO) > 0.4
+
+object goodjet
+  take basejet
+  select dR(basejet, ELE) > 0.2
+
+region preselection
+  select ALL
+  select size(electrons) == 0
+  select size(muons) == 0
+  select size(taus) == 0
+  select size(photons) == 0
+  select size(goodjet) <= 4
+  select MET > 250 ? min(dPhi(METLV[0], goodjet[0:3])) > 0.4 : min(dPhi(METLV[0], goodjet[0:3])) > 0.6
+  sort pT(goodjet) descend
+  select pT(goodjet[0]) > 150 and abs(eta(goodjet[0])) < 2.4
+  select MET > 200
+
+region EM0
+  preselection
+  select MET > 200 and MET <= 250
+
+region EM1
+  preselection
+  select MET > 250 and MET <= 300
+
+region EM2
+  preselection
+  select MET > 300 and MET <= 350
+
+region EM3
+  preselection
+  select MET > 350 and MET <= 400
+
+region EM4
+  preselection
+  select MET > 400 and MET <= 500
+
+region EM5
+  preselection
+  select MET > 500 and MET <= 600
+
+region EM6
+  preselection
+  select MET > 600 and MET <= 700
+
+region EM7
+  preselection
+  select MET > 700 and MET <= 800
+
+region EM8
+  preselection
+  select MET > 800 and MET <= 900
+
+region EM9
+  preselection
+  select MET > 900 and MET <= 1000
+
+region EM10
+  preselection
+  select MET > 1000 and MET <= 1100
+
+region EM11
+  preselection
+  select MET > 1100 and MET <= 1200
+
+region EM12
+  preselection
+  select MET > 1200
+
+region IM0
+  preselection
+  select MET > 200
+
+region IM1
+  preselection
+  select MET > 250
+
+region IM2
+  preselection
+  select MET > 300
+
+region IM3
+  preselection
+  select MET > 350
+
+region IM4
+  preselection
+  select MET > 400
+
+region IM5
+  preselection
+  select MET > 500
+
+region IM6
+  preselection
+  select MET > 600
+
+region IM7
+  preselection
+  select MET > 700
+
+region IM8
+  preselection
+  select MET > 800
+
+region IM9
+  preselection
+  select MET > 900
+
+region IM10
+  preselection
+  select MET > 1000
+
+region IM11
+  preselection
+  select MET > 1100
+
+region IM12
+  preselection
+  select MET > 1200
+
