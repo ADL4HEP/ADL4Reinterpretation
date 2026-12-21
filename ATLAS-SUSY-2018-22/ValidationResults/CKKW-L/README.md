@@ -28,5 +28,8 @@ Only benchmark/region pairs whose CutLang/ATLAS yield ratio lies within 5% (0.95
 | File | Content |
 |---|---|
 | `CutflowComparison_<model>_<m1>_<m2>.txt` | every cut of the listed regions: ATLAS and ADL/CutLang yields, cut-by-cut efficiencies and their ratios |
+| `<model>_<m1>_<m2>_cutflow.png` | CutLang/ATLAS cumulative yield after every region cut; band ±5% |
+
+Error bars in the figures: statistical uncertainty of the CutLang sample only; the ATLAS uncertainties are not included.
 
 Results by Kagan Sahan (7 December 2026).
