@@ -11,7 +11,7 @@
 
 #info adl
 #  inputformat Delphes
-#  authors Ekin Yoruk
+#  authors Kursat Karaca
 
 object baseelectron
   take ELE
