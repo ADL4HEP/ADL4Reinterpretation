@@ -330,7 +330,7 @@ region SRGtt21001
   preselection1
   select ((size(leptons) == 0 AND dphi4jmin > 0.4) OR (size(leptons) >= 1)) 
   counts gtt24001000 7.66
-  select NN1Cut > 2
+  select NN1Cut >= 0.9997
   counts gtt24001000 2.63
   
 
