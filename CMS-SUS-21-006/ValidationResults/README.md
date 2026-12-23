@@ -47,6 +47,17 @@ Results provided:
 
 ---
 
+### 4. TChiWZ
+
+Chargino-neutralino production with a long-lived chargino, over a grid of chargino masses and mass splittings.
+
+Results provided:
+- Signal selection efficiency maps (A×ε): `TChiWZ_efficiencies.csv`
+- Per-region comparison with CMS for m_chargino = 100 GeV, Δm = 0.16 GeV, the point of the grid with the closest agreement: `TChiWZ_100_0p16_SR_comparison.png`. Error bars are 68.3% Agresti-Coull intervals of the ADL/CutLang efficiencies (30000 generated events). The CMS efficiencies are taken from HEPData INS2705044, where they are given in percent.
+
+
+---
+
 ## Efficiency Definition
 
 Efficiencies correspond to:
