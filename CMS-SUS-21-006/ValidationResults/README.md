@@ -23,7 +23,6 @@ Results provided:
 - m_gluino = 1.5 TeV
 - m_LSP = 1.1 TeV
 - Pearson correlation coefficient between our efficiencies and official CMS efficiencies
-- Relative discrepancy per signal region
 
 Official CMS efficiencies are taken from HEPData and used as reference.
 
