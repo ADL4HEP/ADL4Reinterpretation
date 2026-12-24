@@ -1,7 +1,7 @@
 # Overlaps of the signal regions of LHC searches
 
 This branch holds the overlap study of several LHC searches. For every pair of signal regions it gives two results:
-- the **static** relation that [ADL Overlap Analyzer](https://gitlab.com/openmapp/adl-overlap-analyzer) derives from the ADL files: EQUAL, SUBSET, SUPERSET, DISJOINT or OVERLAP;
+- the **static** relation that [ADL Overlap Analyzer](https://gitlab.com/openmapp/adl-overlap-analyzer) derives from the ADL files: EQUAL, SUBSET, SUPERSET, DISJOINT, OVERLAP or POTENTIAL_OVERLAP;
 - the **dynamic** overlap measured with CutLang on simulated events: how many events two regions share, and how strongly their counts are correlated.
 
 The ADL files are on the `main` branch (`<analysis>/<analysis>_Delphes.adl`). Their validation is on the `validation` branch.
@@ -66,7 +66,7 @@ When two analyses use different data sets (3.2, 36.1 and 139 fb⁻¹, each conta
 ## Static verdicts
 The verdicts come from [ADL Overlap Analyzer](https://gitlab.com/openmapp/adl-overlap-analyzer).
 
-`verdicts.csv` lists one verdict per region pair, and `analyzer_output*.txt` contains the full analyzer output. In every sample, each SUBSET or SUPERSET verdict holds (n_ab equals the n of the smaller region) and each DISJOINT verdict holds (n_ab = 0).
+`verdicts.csv` lists one verdict per region pair, and `analyzer_output*.txt` contains the full analyzer output. OVERLAP means that every cut pair could be compared and the regions share part of the allowed range. POTENTIAL_OVERLAP means that some cut pair could not be compared, for example because the two regions cut on collections that are defined differently. In every sample, each SUBSET or SUPERSET verdict holds (n_ab equals the n of the smaller region) and each DISJOINT verdict holds (n_ab = 0).
 
 ---
 

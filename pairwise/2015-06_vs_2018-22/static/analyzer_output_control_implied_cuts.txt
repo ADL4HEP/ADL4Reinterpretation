@@ -20,20 +20,20 @@
   s15jets20 (JET)  ↔  s1822sigJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
   s15eleRaw (ELE)  ↔  s1822eleRaw (ELE)  [STRUCT MATCH]  =  EQUAL
   s15eleRaw (ELE)  ↔  s1822baseEle (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s15eleRaw (ELE)  ↔  s1822baseLeptons (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
   s15muoRaw (MUO)  ↔  s1822muoRaw (MUO)  [STRUCT MATCH]  =  EQUAL
   s15muoRaw (MUO)  ↔  s1822baseMuo (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
-  s15muoRaw (MUO)  ↔  s1822baseLeptons (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
   s15cleanJets (JET)  ↔  s1822jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s15cleanJets (JET)  ↔  s1822cleanJets (JET)  [STRUCT MATCH]  =  EQUAL
   s15cleanJets (JET)  ↔  s1822sigJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
   s15baseEle (ELE)  ↔  s1822eleRaw (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s15baseEle (ELE)  ↔  s1822baseEle (ELE)  [STRUCT MATCH]  =  EQUAL
+  s15baseEle (ELE)  ↔  s1822baseLeptons (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s15baseMuo (MUO)  ↔  s1822muoRaw (MUO)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s15baseMuo (MUO)  ↔  s1822baseMuo (MUO)  [STRUCT MATCH]  =  EQUAL
-  s15baseMuo (MUO)  ↔  s1822baseLeptons (MUO)  [STRUCT MATCH]  =  EQUAL
-  s15baseLeptons (MUO)  ↔  s1822muoRaw (MUO)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
-  s15baseLeptons (MUO)  ↔  s1822baseMuo (MUO)  [STRUCT MATCH]  =  EQUAL
-  s15baseLeptons (MUO)  ↔  s1822baseLeptons (MUO)  [STRUCT MATCH]  =  EQUAL
+  s15baseLeptons (ELE)  ↔  s1822eleRaw (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s15baseLeptons (ELE)  ↔  s1822baseEle (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s15baseLeptons (ELE)  ↔  s1822baseLeptons (ELE)  [STRUCT MATCH]  =  EQUAL
   s15sigJets (JET)  ↔  s1822jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s15sigJets (JET)  ↔  s1822cleanJets (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s15sigJets (JET)  ↔  s1822sigJets (JET)  [STRUCT MATCH]  =  EQUAL

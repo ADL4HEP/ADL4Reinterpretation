@@ -23,9 +23,9 @@
   s16eleRaw (ELE)  ↔  s16eleRaw (ELE)  [STRUCT MATCH]  =  EQUAL
   s16eleRaw (ELE)  ↔  s16eleForJetOR (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
   s16eleRaw (ELE)  ↔  s16baseEle (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16eleRaw (ELE)  ↔  s16baseLeptons (ELE)  [STRUCT MATCH]  ?  POTENTIAL OVERLAP
   s16muoRaw (MUO)  ↔  s16muoRaw (MUO)  [STRUCT MATCH]  =  EQUAL
   s16muoRaw (MUO)  ↔  s16baseMuo (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
-  s16muoRaw (MUO)  ↔  s16baseLeptons (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
   s16bJetsOR (JET)  ↔  s16jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s16bJetsOR (JET)  ↔  s16bJetsOR (JET)  [STRUCT MATCH]  =  EQUAL
   s16bJetsOR (JET)  ↔  s16jetsNoE (JET)  [STRUCT MATCH]  ⚠  OVERLAP
@@ -33,21 +33,23 @@
   s16bJetsOR (JET)  ↔  s16sigJets (JET)  [STRUCT MATCH]  ⚠  OVERLAP
   s16eleForJetOR (ELE)  ↔  s16eleRaw (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s16eleForJetOR (ELE)  ↔  s16eleForJetOR (ELE)  [STRUCT MATCH]  =  EQUAL
-  s16eleForJetOR (ELE)  ↔  s16baseEle (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16eleForJetOR (ELE)  ↔  s16baseEle (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
+  s16eleForJetOR (ELE)  ↔  s16baseLeptons (ELE)  [STRUCT MATCH]  ?  POTENTIAL OVERLAP
   s16jetsNoE (JET)  ↔  s16jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s16jetsNoE (JET)  ↔  s16bJetsOR (JET)  [STRUCT MATCH]  ⚠  OVERLAP
   s16jetsNoE (JET)  ↔  s16jetsNoE (JET)  [STRUCT MATCH]  =  EQUAL
-  s16jetsNoE (JET)  ↔  s16cleanJets (JET)  [STRUCT MATCH]  =  EQUAL
+  s16jetsNoE (JET)  ↔  s16cleanJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
   s16jetsNoE (JET)  ↔  s16sigJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
   s16baseEle (ELE)  ↔  s16eleRaw (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
-  s16baseEle (ELE)  ↔  s16eleForJetOR (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
+  s16baseEle (ELE)  ↔  s16eleForJetOR (ELE)  [STRUCT MATCH]  ⚠  OVERLAP
   s16baseEle (ELE)  ↔  s16baseEle (ELE)  [STRUCT MATCH]  =  EQUAL
+  s16baseEle (ELE)  ↔  s16baseLeptons (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s16baseMuo (MUO)  ↔  s16muoRaw (MUO)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s16baseMuo (MUO)  ↔  s16baseMuo (MUO)  [STRUCT MATCH]  =  EQUAL
-  s16baseMuo (MUO)  ↔  s16baseLeptons (MUO)  [STRUCT MATCH]  =  EQUAL
-  s16baseLeptons (MUO)  ↔  s16muoRaw (MUO)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
-  s16baseLeptons (MUO)  ↔  s16baseMuo (MUO)  [STRUCT MATCH]  =  EQUAL
-  s16baseLeptons (MUO)  ↔  s16baseLeptons (MUO)  [STRUCT MATCH]  =  EQUAL
+  s16baseLeptons (ELE)  ↔  s16eleRaw (ELE)  [STRUCT MATCH]  ?  POTENTIAL OVERLAP
+  s16baseLeptons (ELE)  ↔  s16eleForJetOR (ELE)  [STRUCT MATCH]  ?  POTENTIAL OVERLAP
+  s16baseLeptons (ELE)  ↔  s16baseEle (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s16baseLeptons (ELE)  ↔  s16baseLeptons (ELE)  [STRUCT MATCH]  =  EQUAL
   s16cleanJets (JET)  ↔  s16jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s16cleanJets (JET)  ↔  s16bJetsOR (JET)  [STRUCT MATCH]  ⚠  OVERLAP
   s16cleanJets (JET)  ↔  s16jetsNoE (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)

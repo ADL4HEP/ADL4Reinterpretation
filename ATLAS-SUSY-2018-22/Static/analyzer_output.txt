@@ -20,22 +20,22 @@
   s1822jets20 (JET)  ↔  s1822cleanJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
   s1822jets20 (JET)  ↔  s1822sigJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
   s1822eleRaw (ELE)  ↔  s1822eleRaw (ELE)  [STRUCT MATCH]  =  EQUAL
-  s1822eleRaw (ELE)  ↔  s1822baseEle (ELE)  [STRUCT MATCH]  =  EQUAL
+  s1822eleRaw (ELE)  ↔  s1822baseEle (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s1822eleRaw (ELE)  ↔  s1822baseLeptons (ELE)  [STRUCT MATCH]  ?  POTENTIAL OVERLAP
   s1822muoRaw (MUO)  ↔  s1822muoRaw (MUO)  [STRUCT MATCH]  =  EQUAL
   s1822muoRaw (MUO)  ↔  s1822baseMuo (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
-  s1822muoRaw (MUO)  ↔  s1822baseLeptons (MUO)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
   s1822jetsNoE (JET)  ↔  s1822jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s1822jetsNoE (JET)  ↔  s1822jetsNoE (JET)  [STRUCT MATCH]  =  EQUAL
-  s1822jetsNoE (JET)  ↔  s1822cleanJets (JET)  [STRUCT MATCH]  =  EQUAL
+  s1822jetsNoE (JET)  ↔  s1822cleanJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
   s1822jetsNoE (JET)  ↔  s1822sigJets (JET)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
-  s1822baseEle (ELE)  ↔  s1822eleRaw (ELE)  [STRUCT MATCH]  =  EQUAL
+  s1822baseEle (ELE)  ↔  s1822eleRaw (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s1822baseEle (ELE)  ↔  s1822baseEle (ELE)  [STRUCT MATCH]  =  EQUAL
+  s1822baseEle (ELE)  ↔  s1822baseLeptons (ELE)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s1822baseMuo (MUO)  ↔  s1822muoRaw (MUO)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s1822baseMuo (MUO)  ↔  s1822baseMuo (MUO)  [STRUCT MATCH]  =  EQUAL
-  s1822baseMuo (MUO)  ↔  s1822baseLeptons (MUO)  [STRUCT MATCH]  =  EQUAL
-  s1822baseLeptons (MUO)  ↔  s1822muoRaw (MUO)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
-  s1822baseLeptons (MUO)  ↔  s1822baseMuo (MUO)  [STRUCT MATCH]  =  EQUAL
-  s1822baseLeptons (MUO)  ↔  s1822baseLeptons (MUO)  [STRUCT MATCH]  =  EQUAL
+  s1822baseLeptons (ELE)  ↔  s1822eleRaw (ELE)  [STRUCT MATCH]  ?  POTENTIAL OVERLAP
+  s1822baseLeptons (ELE)  ↔  s1822baseEle (ELE)  [STRUCT MATCH]  ⊇  SUPERSET (A⊇B)
+  s1822baseLeptons (ELE)  ↔  s1822baseLeptons (ELE)  [STRUCT MATCH]  =  EQUAL
   s1822cleanJets (JET)  ↔  s1822jets20 (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s1822cleanJets (JET)  ↔  s1822jetsNoE (JET)  [STRUCT MATCH]  ⊆  SUBSET (A⊆B)
   s1822cleanJets (JET)  ↔  s1822cleanJets (JET)  [STRUCT MATCH]  =  EQUAL

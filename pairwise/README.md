@@ -13,20 +13,22 @@ There is one folder `<A>_vs_<B>` for each of the six pairs of analyses. Rows are
 ## Summary
 | Pair | Region pairs | ℓ | Real verdicts | Control verdicts | Largest κ (mixture) → count correlation ℓκ |
 |---|---|---|---|---|---|
-| `2015-06_vs_2016-07` | 168 | 0.30 | all OVERLAP | control: 11 nestings; control_explicit_order: 15 | 0.69 → 0.20 |
-| `2015-06_vs_2018-22` | 70 | 0.15 | all OVERLAP | control_implied_cuts: 0 | 0.69 → 0.10 |
-| `2015-06_vs_2018-09` | 35 | 0.15 | all OVERLAP | – | no shared event |
-| `2016-07_vs_2018-22` | 240 | 0.51 | all OVERLAP | control_implied_cuts: 5 | 0.93 → 0.47 |
-| `2016-07_vs_2018-09` | 120 | 0.51 | all OVERLAP | – | no shared event |
+| `2015-06_vs_2016-07` | 168 | 0.30 | all POTENTIAL_OVERLAP | control: 11 nestings; control_explicit_order: 15 | 0.69 → 0.20 |
+| `2015-06_vs_2018-22` | 70 | 0.15 | all POTENTIAL_OVERLAP | control_implied_cuts: 0 | 0.69 → 0.10 |
+| `2015-06_vs_2018-09` | 35 | 0.15 | all POTENTIAL_OVERLAP | – | no shared event |
+| `2016-07_vs_2018-22` | 240 | 0.51 | all POTENTIAL_OVERLAP | control_implied_cuts: 5 | 0.93 → 0.47 |
+| `2016-07_vs_2018-09` | 120 | 0.51 | all POTENTIAL_OVERLAP | – | no shared event |
 | `2018-22_vs_2018-09` | 50 | 1.00 | **all DISJOINT** | – | no shared event |
 
 No nesting found by any verdict column is broken, in any of the nine samples. No pair involving 2018-09 has a shared event in any sample.
 
-## Why the real verdicts between the zero-lepton analyses are OVERLAP
-The analyses define leptons differently: lepton thresholds, overlap removal, and isolation. Their lepton vetoes therefore differ, so the analyzer cannot prove that one region is nested in another. The control files remove this difference:
+## Why the real verdicts between the zero-lepton analyses are POTENTIAL_OVERLAP
+The analyses define leptons differently: lepton thresholds, overlap removal, and isolation. Their lepton vetoes and jet collections therefore differ. Cuts on differently defined collections cannot be compared, so the analyzer proves no relation and reports POTENTIAL_OVERLAP. The control files remove this difference:
 - **`control`** (2015-06 × 2016-07): the 2016-07 regions are rewritten with the 2015-06 object definitions. Only the event selections then differ.
 - **`control_explicit_order`**: as `control`, but with the jet-pT ordering written out explicitly. This gives 4 more nestings.
 - **`control_implied_cuts`** (× 2018-22): the 2018-22 regions use the objects of the older analysis. Arithmetic relations between the redefined variables are written out as explicit cuts, for example MET > 357 GeV in SR2j1600, which follows from MET/√HT > 16 GeV^½ and two jets above 250 GeV. This gives 5 nestings with 2016-07 and none with 2015-06.
+
+With the definitions aligned, every cut pair can be compared, and the remaining pairs are proven OVERLAP.
 
 The variants serve only the static comparison. The event-based columns always use the real definitions.
 
@@ -53,7 +55,7 @@ The analyzer gives DISJOINT for all 50 pairs, and no sample has a shared event. 
   - **All 50 cross pairs.** 2018-09 requires at least two signal leptons, counted in a Union of electrons and muons. The analyzer proves that every 2018-09 signal electron is a 2018-22 baseline electron and every 2018-09 muon a 2018-22 baseline muon. 2018-22 vetoes both collections, so at most 0 + 0 such leptons are allowed (the multiplicity-bound rule of the corrected analyzer).
   - **3 pairs inside 2018-09.** Rpc2L0b against the regions with ≥ 1 b-jet.
 
-For 2015-06 and 2016-07 against 2018-09 the verdict stays OVERLAP, as it should. The electron–jet overlap removal of these analyses drops electrons with pT > 32 GeV in the band 0.1 + 9.6/pT < ΔR < 0.4, and 2018-09 keeps them. A 2018-09 signal electron is therefore not always a baseline electron of the older analyses, and an event with such an electron can pass both regions. In our samples 3 of 225 777 signal leptons are in the band.
+For 2015-06 and 2016-07 against 2018-09 the verdict is POTENTIAL_OVERLAP, as it should. The electron–jet overlap removal of these analyses drops electrons with pT > 32 GeV in the band 0.1 + 9.6/pT < ΔR < 0.4, and 2018-09 keeps them. A 2018-09 signal electron is therefore not always a baseline electron of the older analyses, and an event with such an electron can pass both regions. In our samples 3 of 225 777 signal leptons are in the band.
 - **`maximal_sets.csv`:** all sets of regions that are pairwise disjoint and cannot be extended. A product of Poisson likelihoods is valid for these sets without correlations. There are:
   - 30 sets of size 3, each with one 2018-22 region, Rpc2L0b and one b-tagged 2018-09 region;
   - 10 sets of size 2, each with one 2018-22 region and Rpv2L.
